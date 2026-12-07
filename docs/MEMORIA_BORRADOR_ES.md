@@ -6,7 +6,7 @@
 **Plataforma:** Android, Kotlin y Jetpack Compose
 **Repositorio:** https://github.com/marwaalami-create/PAMN
 
-> Borrador pendiente. Sustituir los campos restantes entre corchetes. Las pruebas automáticas constan abajo; no presentar las pruebas manuales como realizadas.
+> Borrador pendiente. Sustituir los campos restantes entre corchetes. Las pruebas manuales realizadas en el emulador están registradas abajo; los casos no ejecutados siguen marcados como pendientes.
 
 ## 1. Introducción y objetivos
 
@@ -35,7 +35,7 @@ El alcance inicial incluye creación de materias y tareas, consulta de tareas pe
 
 ## 3. Diseño de interfaz y experiencia de usuario
 
-La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y Focus. Adjuntar capturas reales de la versión final. Explicar los cambios entre los prototipos iniciales y la interfaz implementada, y comentar legibilidad y accesibilidad básica.
+La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y Focus. Las capturas reales de los flujos probados están en `docs/evidence/`. Completar la comparación con los prototipos iniciales y comentar legibilidad y accesibilidad básica.
 
 La paleta personalizada combina azul índigo para la acción principal, verde azulado para acciones secundarias y fondos claros para conservar contraste y legibilidad.
 
@@ -61,18 +61,20 @@ El proyecto utiliza Kotlin, Android SDK, Jetpack Compose, Material 3, ViewModel 
 
 ## 7. Pruebas y validación
 
-Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fallos y 0 errores (título vacío, título válido, fecha válida, fecha imposible y texto sobrante tras la fecha). assembleDebug también terminó correctamente. Los casos manuales de interfaz siguen pendientes: el AVD instalado quedó offline al arrancarlo desde la línea de comandos. No registrar esos casos como aprobados hasta abrir y probar la app en Android Studio.
+Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fallos y 0 errores (título vacío, título válido, fecha válida, fecha imposible y texto sobrante tras la fecha). `assembleDebug` también terminó correctamente. La prueba manual se realizó en `Medium_Phone_API_37.0` (emulator-5554, API 37), después de completar la sincronización de Gradle y arrancar la app desde Android Studio. Las capturas se guardan en `docs/evidence/`.
 
 | ID | Caso | Resultado esperado | Resultado observado | Dispositivo/versión |
 |---|---|---|---|---|
-| T1 | Crear materia válida | Aparece en la lista | [pendiente] | [pendiente] |
-| T2 | Crear tarea completa | Aparece ordenada por fecha | [pendiente] | [pendiente] |
-| T3 | Guardar tarea sin título | Se muestra validación | [pendiente] | [pendiente] |
-| T4 | Introducir fecha inexistente | Se rechaza la fecha | [pendiente] | [pendiente] |
-| T5 | Completar y reabrir tarea | Cambia entre listas | [pendiente] | [pendiente] |
-| T6 | Cerrar y volver a abrir la app | Los datos siguen guardados | [pendiente] | [pendiente] |
-| T7 | Iniciar, pausar y reiniciar timer | El contador responde | [pendiente] | [pendiente] |
-| T8 | Crear tarea seleccionando “Sin materia” | Se guarda sin asignatura aunque existan materias | [pendiente] | [pendiente] |
+| T1 | Crear materia válida | Aparece en la lista | Superado; aparece “matematica” | Emulador API 37; `evidence/materia-creata.png` |
+| T2 | Crear tarea con título y fecha | Aparece en la lista | Superado; guardada para el 7 de diciembre | Emulador API 37; `evidence/attivita-senza-materia.png` |
+| T3 | Guardar tarea sin título | Se muestra validación | Superado; aparece “Inserisci un titolo.” | Emulador API 37; `evidence/titolo-vuoto-rifiutato.png` |
+| T4 | Introducir fecha inexistente | Se rechaza la fecha | Superado por prueba unitaria; prueba manual pendiente | `StudyInputValidatorTest`; caso de fecha imposible |
+| T5 | Completar y reabrir tarea | Cambia entre listas | Superado; ambas transiciones observadas | Emulador API 37; `evidence/attivita-completata.png`, `evidence/attivita-riaperta.png` |
+| T6 | Cerrar y volver a abrir la app | Los datos siguen guardados | Superado tras force-stop y reapertura | Emulador API 37; `evidence/attivita-persistita.png`, `evidence/materie-persistite.png` |
+| T7 | Iniciar, pausar y reiniciar timer | El contador responde | Superado; 25:00 → 24:58 → pausa → reset a 25:00 | Emulador API 37; `evidence/focus-in-pausa.png`, `evidence/focus-reset.png` |
+| T8 | Crear tarea seleccionando “Sin materia” | Se guarda sin asignatura aunque existan materias | Superado; tarea guardada con “Senza materia” | Emulador API 37; `evidence/attivita-senza-materia.png` |
+
+La ordenación de varias tareas con fechas distintas queda pendiente de verificación visual.
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 

@@ -14,7 +14,7 @@ Verificar las versiones reales que Gradle resuelva y las instaladas en Android S
 | AndroidX Lifecycle | 2.11.1 | ViewModel y estado consciente del ciclo de vida |
 | JUnit | 4.13.2 | Pruebas unitarias |
 
-Compilación configurada con API 37.1 (compileSdk 37, minor API 1) y targetSdk 36. El 7 de diciembre de 2026, testDebugUnitTest pasó con 5 pruebas y assembleDebug generó el APK. Las pruebas manuales en emulador todavía están pendientes.
+Compilación configurada con API 37.1 (compileSdk 37, minor API 1) y targetSdk 36. El 7 de diciembre de 2026, testDebugUnitTest pasó con 5 pruebas y assembleDebug generó el APK. Los flujos manuales principales se verificaron en `Medium_Phone_API_37.0` (API 37); la evidencia está en `docs/evidence/`. Queda pendiente comprobar visualmente el orden con varias fechas y validar manualmente una fecha imposible.
 
 ## Fuentes
 

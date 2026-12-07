@@ -4,17 +4,17 @@ Usare questa matrice per preparare la difesa e completare la memoria. La presenz
 
 | Requisito | Implementazione attuale | Evidenza da raccogliere |
 |---|---|---|
-| RF1 - mostrare attività ordinate per scadenza | `StudyFlowViewModel.addTask`, `HomeScreen`, `TaskScreen` | Creare attività con date diverse e catturare l'ordine osservato |
-| RF2 - creare materie ed evitare duplicati | `StudyFlowViewModel.addSubject`, `AddSubjectDialog` | Provare una materia valida e un duplicato; annotare il risultato |
-| RF3 - creare attività con titolo/data validi e materia facoltativa | `AddTaskDialog`, `StudyInputValidator`, selettore materia | Provare titolo vuoto, data impossibile e “Senza materia” |
-| RF4 - completare e riaprire attività | `StudyFlowViewModel.toggle`, `TaskScreen` | Catturare entrambe le liste prima e dopo il cambio |
-| RF5 - filtrare attività pendenti/completate | `TaskScreen` | Cattura di ciascun filtro con dati di prova |
-| RF6 - avviare, mettere in pausa e azzerare il timer | `FocusScreen` | Catturare il timer in esecuzione, in pausa e dopo il reset |
-| RF7 - conservare i dati fra aperture | `LocalStudyStore`, SharedPreferences | Chiudere l'app, riaprirla e dimostrare la persistenza |
-| RNF1 - interfaccia leggibile e navigazione coerente | `StudyFlowApp`, `StudyFlowTheme` | Catture sul dispositivo/emulatore scelto e verifica leggibilità |
+| RF1 - mostrare attività ordinate per scadenza | `StudyFlowViewModel.addTask`, `HomeScreen`, `TaskScreen` | Implementato; verifica visiva con più date ancora da eseguire |
+| RF2 - creare materie ed evitare duplicati | `StudyFlowViewModel.addSubject`, `AddSubjectDialog` | Superato in emulatore: materia aggiunta; duplicato rifiutato. Vedi `evidence/materia-creata.png` e `evidence/materia-duplicata-rifiutata.png` |
+| RF3 - creare attività con titolo/data validi e materia facoltativa | `AddTaskDialog`, `StudyInputValidator`, selettore materia | Superato: titolo vuoto rifiutato e attività senza materia salvata. Data impossibile coperta dal test unitario; prova manuale ancora da eseguire. Vedi `evidence/titolo-vuoto-rifiutato.png` e `evidence/attivita-senza-materia.png` |
+| RF4 - completare e riaprire attività | `StudyFlowViewModel.toggle`, `TaskScreen` | Superato in emulatore: attività spostata tra le due liste e riaperta. Vedi `evidence/attivita-completata.png` e `evidence/attivita-riaperta.png` |
+| RF5 - filtrare attività pendenti/completate | `TaskScreen` | Superato in emulatore: entrambe le schede mostrano il contenuto coerente. Vedi `evidence/attivita-completata.png` e `evidence/attivita-riaperta.png` |
+| RF6 - avviare, mettere in pausa e azzerare il timer | `FocusScreen` | Superato in emulatore: il timer è sceso da 25:00 a 24:58, si è fermato in pausa e Reset ha ripristinato 25:00. Vedi `evidence/focus-in-pausa.png` e `evidence/focus-reset.png` |
+| RF7 - conservare i dati fra aperture | `LocalStudyStore`, SharedPreferences | Superato in emulatore dopo force-stop e riapertura: attività visibile nella schermata Oggi e materia ancora presente. Vedi `evidence/attivita-persistita.png` e `evidence/materie-persistite.png` |
+| RNF1 - interfaccia leggibile e navigazione coerente | `StudyFlowApp`, `StudyFlowTheme` | Navigazione e schermate principali osservate su `Medium_Phone_API_37.0` (emulator-5554, API 37); vedere le catture in `evidence/` |
 | RNF2 - non bloccare l'interfaccia durante il salvataggio | `LocalStudyStore` con `Dispatchers.IO` | Confermare in esecuzione e descrivere il meccanismo nella difesa |
 | RNF3 - uso locale senza account/server | `LocalStudyStore`, nessun servizio remoto | Verificare permessi e uso senza rete |
-| RNF4 - validare i campi e mostrare errori | `StudyInputValidator`, moduli di inserimento | Eseguire i test unitari e provare i messaggi nell'interfaccia |
+| RNF4 - validare i campi e mostrare errori | `StudyInputValidator`, moduli di inserimento | Test unitari superati; errore titolo vuoto e duplicato materia osservati nell'interfaccia. Errore data non valida ancora da osservare manualmente |
 
 ## Prove automatiche preparate
 
@@ -29,4 +29,4 @@ Usare questa matrice per preparare la difesa e completare la memoria. La presenz
 
 ## Stato della prova manuale
 
-L'AVD `Medium_Phone_API_37.0` è installato, ma all'avvio da riga di comando ADB lo ha segnalato come `offline`; per questo non si dichiarano ancora risultati dell'interfaccia. Aprire il progetto in Android Studio, avviare l'AVD da Device Manager e completare le prove RF1-RF7 prima di chiudere la memoria.
+Il 7 dicembre 2026 l'app è stata eseguita nell'AVD `Medium_Phone_API_37.0` (emulator-5554, API 37). Sono stati verificati i flussi RF2-RF7 descritti sopra. Restano da verificare manualmente l'ordinamento con più scadenze e il rifiuto di una data impossibile; quest'ultimo è coperto dal test unitario. Le immagini in `evidence/` sono catture dell'emulatore durante queste prove.

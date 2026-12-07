@@ -4,7 +4,7 @@ App Android nativa per organizzare materie, attività e sessioni di studio. Il p
 
 ## Stato del progetto
 
-Android Studio e Android SDK sono installati. Il 7 dicembre 2026 testDebugUnitTest è passato (5 test, 0 errori) e assembleDebug ha creato l'APK. La configurazione usa AGP 9.3.1 e compile SDK 37.1; targetSdk resta 36. La prova manuale dell'interfaccia resta da fare: l'emulatore disponibile è rimasto offline all'avvio da riga di comando.
+Android Studio e Android SDK sono installati. Il 7 dicembre 2026 `testDebugUnitTest` è passato (5 test, 0 errori) e `assembleDebug` ha creato l'APK. La configurazione usa AGP 9.3.1 e compile SDK 37.1; targetSdk resta 36. I flussi principali sono stati provati sull'emulatore `Medium_Phone_API_37.0` (API 37); le schermate sono raccolte in [docs/evidence](docs/evidence/). Restano da verificare visivamente l'ordine con più scadenze e, nell'interfaccia, una data impossibile.
 
 ## Avvio
 
