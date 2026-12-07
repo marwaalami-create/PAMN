@@ -71,6 +71,7 @@ Se han preparado pruebas unitarias para validar títulos y fechas, además de ca
 | T5 | Completar y reabrir tarea | Cambia entre listas | [pendiente] | [pendiente] |
 | T6 | Cerrar y volver a abrir la app | Los datos siguen guardados | [pendiente] | [pendiente] |
 | T7 | Iniciar, pausar y reiniciar timer | El contador responde | [pendiente] | [pendiente] |
+| T8 | Crear tarea seleccionando “Sin materia” | Se guarda sin asignatura aunque existan materias | [pendiente] | [pendiente] |
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 

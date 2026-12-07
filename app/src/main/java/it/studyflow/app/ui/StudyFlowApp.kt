@@ -161,7 +161,7 @@ private fun AddSubjectDialog(subjects: List<StudySubject>, onDismiss: () -> Unit
 @Composable
 private fun AddTaskDialog(subjects: List<StudySubject>, onDismiss: () -> Unit, onSave: (String, String, Long) -> Unit) {
     var title by remember { mutableStateOf("") }
-    var subject by remember { mutableStateOf("") }
+    var subject by remember { mutableStateOf(subjects.firstOrNull()?.name.orEmpty()) }
     var subjectMenuOpen by remember { mutableStateOf(false) }
     var date by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -197,7 +197,7 @@ private fun AddTaskDialog(subjects: List<StudySubject>, onDismiss: () -> Unit, o
                 val parsed = StudyInputValidator.parseDueDate(date)
                 if (titleError != null) error = titleError
                 else if (parsed == null) error = "Inserisci una data valida nel formato AAAA-MM-GG."
-                else onSave(title, subject.ifBlank { subjects.firstOrNull()?.name.orEmpty() }, parsed)
+                else onSave(title, subject, parsed)
             }) { Text("Salva") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Annulla") } }
