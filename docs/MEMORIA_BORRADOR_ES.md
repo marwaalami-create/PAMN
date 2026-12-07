@@ -69,7 +69,7 @@ Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fa
 | T2 | Crear tarea con título y fecha | Aparece en la lista | Superado; guardada para el 7 de diciembre | Emulador API 37; `evidence/attivita-senza-materia.png` |
 | T3 | Guardar tarea sin título | Se muestra validación | Superado; aparece “Inserisci un titolo.” | Emulador API 37; `evidence/titolo-vuoto-rifiutato.png` |
 | T4 | Introducir fecha inexistente | Se rechaza la fecha | Superado por prueba unitaria; prueba manual pendiente | `StudyInputValidatorTest`; caso de fecha imposible |
-| T5 | Completar y reabrir tarea | Cambia entre listas | Superado; ambas transiciones observadas | Emulador API 37; `evidence/attivita-completata.png`, `evidence/attivita-riaperta.png` |
+| T5 | Completar y reabrir tarea | Cambia entre listas | Ambas transiciones se observaron durante la prueba. Falta capturar la tarea mientras está completada: la captura actual del filtro aparece vacía porque se tomó después de reabrirla. | Emulador API 37; `evidence/attivita-riaperta.png`, `evidence/filtro-completate-vuoto.png` |
 | T6 | Cerrar y volver a abrir la app | Los datos siguen guardados | Superado tras force-stop y reapertura | Emulador API 37; `evidence/attivita-persistita.png`, `evidence/materie-persistite.png` |
 | T7 | Iniciar, pausar y reiniciar timer | El contador responde | Superado; 25:00 → 24:58 → pausa → reset a 25:00 | Emulador API 37; `evidence/focus-in-pausa.png`, `evidence/focus-reset.png` |
 | T8 | Crear tarea seleccionando “Sin materia” | Se guarda sin asignatura aunque existan materias | Superado; tarea guardada con “Senza materia” | Emulador API 37; `evidence/attivita-senza-materia.png` |
