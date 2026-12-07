@@ -1,22 +1,22 @@
 # Avvio di StudyFlow su Windows
 
-## 1. Completa la configurazione dell'SDK
+## Apri il progetto
 
-Android Studio e Android SDK 37.1 sono installati su questo PC. Se si apre il Setup Wizard, lascia selezionati Android SDK e Android Virtual Device e completa la configurazione. Il progetto usa compile SDK 37.1; Gradle ha installato automaticamente la piattaforma richiesta. Per installare Android Studio su un altro computer, usa la [pagina ufficiale](https://developer.android.com/studio).
+1. Avvia Android Studio e scegli **Open**.
+2. Seleziona `C:\Users\alami\Documents\GitHub\PAMN`, la cartella che contiene `settings.gradle.kts` (non `app`).
+3. Attendi **Sync Project with Gradle Files**. Al primo avvio Gradle può scaricare strumenti e dipendenze; lascia completare la sincronizzazione.
 
-## 2. Apri il progetto
+Android Studio e Android SDK sono installati su questo PC. Se si apre il Setup Wizard, mantieni Android SDK e Android Virtual Device selezionati.
 
-1. Avvia Android Studio.
-2. Nella schermata iniziale scegli **Open**.
-3. Seleziona `C:\Users\alami\Documents\GitHub\PAMN` (la cartella che contiene `settings.gradle.kts`), non la cartella `app`.
-4. Attendi **Sync Project with Gradle Files**. Al primo avvio, Gradle scarica il pacchetto indicato dal wrapper; serve una connessione Internet.
+## Avvia l'app
 
-## 3. Avvia l'app
+1. Da **Device Manager**, avvia l'AVD `Medium_Phone_API_37.0` oppure crea un telefono virtuale con Android 37.
+2. Attendi che l'emulatore termini l'avvio.
+3. Seleziona la configurazione `app` e premi **Run ▶**. StudyFlow si aprirà nell'emulatore.
 
-- Per usare un emulatore: apri **Device Manager** e avvia `Medium_Phone_API_37.0`, già presente. Se resta offline, crea un nuovo dispositivo Pixel scegliendo un'immagine Android 37.0 e avvialo prima di premere **Run**.
-- Per usare un telefono: abilita le Opzioni sviluppatore e il Debug USB sul telefono, collegalo al PC, autorizza il computer sul telefono e selezionalo nel menu dispositivo di Android Studio.
+Per eseguire su un telefono, attiva Opzioni sviluppatore e Debug USB, collega il dispositivo, autorizza il PC e selezionalo nel menu dispositivo.
 
-## 4. Esegui le verifiche
+## Esegui le verifiche
 
 Da PowerShell, nella cartella del progetto:
 
@@ -25,10 +25,6 @@ Da PowerShell, nella cartella del progetto:
 .\gradlew.bat assembleDebug
 ```
 
-Oppure in Android Studio apri la finestra Gradle e lancia `app > Tasks > verification > testDebugUnitTest`, poi `app > Tasks > build > assembleDebug`.
+Oppure in Android Studio apri la finestra Gradle e lancia `app > Tasks > verification > testDebugUnitTest` e `app > Tasks > build > assembleDebug`. L'APK si trova in `app/build/outputs/apk/debug/app-debug.apk`.
 
-Registra nella memoria il risultato vero, l'emulatore/telefono e la versione Android. Se Gradle mostra un errore, copia il messaggio completo e condividilo per correggere la configurazione.
-
-## Nota
-
-Build APK e test unitari sono già stati eseguiti; questa guida accompagna la prova manuale ancora da completare su un emulatore avviato o su un telefono collegato.
+Le cinque prove unit test e i flussi manuali principali sono già stati eseguiti il 7 dicembre 2026; vedi la matrice in `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`. Se Gradle mostra un errore, conserva e condividi il messaggio completo prima di cambiare versione o configurazione.

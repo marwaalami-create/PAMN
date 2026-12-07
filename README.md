@@ -1,48 +1,80 @@
 # StudyFlow
 
-App Android nativa per organizzare materie, attività e sessioni di studio. Il progetto usa Kotlin e Jetpack Compose. I dati restano sul dispositivo.
+StudyFlow es una aplicación Android nativa para organizar materias y actividades de estudio, consultar las próximas fechas y usar un temporizador de concentración. La interfaz de la versión actual está en español y los datos se guardan localmente.
 
-## Stato del progetto
+- **Autora:** @marwaalami-create (proyecto individual, autorizado por la docente).
+- **Plataforma:** Android, Kotlin y Jetpack Compose.
+- **Repositorio:** https://github.com/marwaalami-create/PAMN (también en `GitHub_URL.txt`).
 
-Android Studio e Android SDK sono installati. Il 7 dicembre 2026 `testDebugUnitTest` è passato (5 test, 0 errori) e `assembleDebug` ha creato l'APK. La configurazione usa AGP 9.3.1 e compile SDK 37.1; targetSdk resta 36. I flussi principali sono stati provati sull'emulatore `Medium_Phone_API_37.0` (API 37); le schermate sono raccolte in [docs/evidence](docs/evidence/). Restano da verificare visivamente l'ordine con più scadenze e, nell'interfaccia, una data impossibile.
+## Funciones
 
-## Avvio
+- Crear materias y rechazar nombres vacíos o duplicados.
+- Añadir actividades con título, fecha y materia opcional.
+- Ordenar las actividades por fecha, filtrarlas y marcarlas como completadas o pendientes.
+- Usar un temporizador de concentración de 25 minutos con iniciar, pausar y reiniciar.
+- Conservar materias y actividades en el almacenamiento privado del dispositivo.
 
-Segui `docs/AVVIO_ANDROID_STUDIO_IT.md` per aprire il progetto, avviare un emulatore, provare l'app e completare le verifiche manuali.
+La aplicación no requiere cuentas, servidor ni permisos de red. La selección de idioma es fija en español; no hay un selector de idioma en esta versión.
 
-Da PowerShell, con JDK e Android SDK installati:
+## Capturas reales del emulador
+
+| Hoy | Actividades pendientes y completadas | Materias | Enfoque |
+|---|---|---|---|
+| ![Inicio en español](docs/evidence/inicio-espanol.png) | ![Filtro de actividades completadas en español](docs/evidence/actividades-completadas-espanol.png) | ![Materias en español](docs/evidence/materias-espanol.png) | ![Temporizador en español](docs/evidence/enfoque-espanol.png) |
+
+Más pruebas: [actividades ordenadas](docs/evidence/actividades-ordenadas-espanol.png), [fecha imposible rechazada](docs/evidence/fecha-imposible-rechazada-espanol.png), [timer pausado](docs/evidence/enfoque-pausado-espanol.png) y [timer reiniciado](docs/evidence/enfoque-reinicio-espanol.png).
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    UI[Jetpack Compose UI] --> VM[StudyFlowViewModel / StateFlow]
+    VM --> Store[LocalStudyStore]
+    Store --> Prefs[SharedPreferences privado / JSON]
+```
+
+La actividad principal aloja la interfaz. El ViewModel mantiene el estado observable y delega la lectura y escritura JSON al almacén local. La serialización y el acceso a datos se ejecutan en `Dispatchers.IO`.
+
+## Herramientas y versiones
+
+| Herramienta | Versión/configuración |
+|---|---|
+| Android Studio | AI-262.10968.63.2622.17032966 |
+| JDK | 25.0.4.1 (JBR incluido con Android Studio) |
+| Gradle Wrapper | 9.5.0 |
+| Android Gradle Plugin | 9.3.1 |
+| Kotlin | 2.4.10 |
+| Jetpack Compose BOM | 2026.11.01 |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 26 |
+
+Consulta [`docs/DEPENDENCIAS_Y_FUENTES.md`](docs/DEPENDENCIAS_Y_FUENTES.md) para las dependencias, fuentes y decisiones sobre almacenamiento.
+
+## Abrir, compilar y ejecutar en Windows
+
+1. Abre en Android Studio la carpeta raíz que contiene `settings.gradle.kts`.
+2. Espera a que termine **Sync Project with Gradle Files**.
+3. Inicia un emulador Android 37 desde **Device Manager** o conecta un teléfono Android con depuración USB.
+4. Selecciona `app` y pulsa **Run ▶**.
+
+En PowerShell, desde la raíz del proyecto:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest
 .\gradlew.bat assembleDebug
 ```
 
-## Funzioni previste
+Las pruebas unitarias comprueban cinco casos del validador. El resultado registrado y las pruebas manuales están en [`docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`](docs/MATRIZ_REQUISITI_Y_EVIDENZE.md). La guía detallada de Android Studio está en [`docs/AVVIO_ANDROID_STUDIO_IT.md`](docs/AVVIO_ANDROID_STUDIO_IT.md).
 
-- Creazione delle materie.
-- Creazione di attività con materia facoltativa e scadenza.
-- Elenco delle attività e marcatura come completate.
-- Timer di studio.
-- Salvataggio locale dei dati.
+El APK de demostración se genera en `app/build/outputs/apk/debug/app-debug.apk`. No es una publicación de Google Play.
 
-## Scelte tecniche
+## Proyecto PAMN
 
-UI in Jetpack Compose; stato e logica in un ViewModel; repository locale per i dati. Per il piccolo volume previsto, l'archiviazione locale delle attività è sufficiente; non sono previsti login, server o API esterne. La serializzazione e la scrittura vengono eseguite su `Dispatchers.IO`.
+Seguimiento: [M1 — MVP](https://github.com/marwaalami-create/PAMN/milestone/1), [M2 — validación](https://github.com/marwaalami-create/PAMN/milestone/2), [M3 — entrega](https://github.com/marwaalami-create/PAMN/milestone/3); [issues #1–#3](https://github.com/marwaalami-create/PAMN/issues). La release final se prepara al cerrar la issue #3.
 
-## Consegna PAMN da completare
+- [Memoria en PDF (borrador)](docs/StudyFlow_memoria_borrador.pdf)
+- [Presentación para la defensa (borrador)](docs/StudyFlow_defensa_borrador.pptx)
+- [Guion de defensa](docs/DEFENSA_BORRADOR_ES.md)
+- [Plan del proyecto](PROJECT_PLAN.md)
+- [Plan de GitHub](docs/GITHUB_PLAN.md)
 
-- La bozza impaginata della memoria è in `docs/StudyFlow_memoria_borrador.pdf`; usarla come struttura e sostituire i segnaposto dopo compilazione e prove.
-- Il guion della difesa è in `docs/DEFENSA_BORRADOR_ES.md`.
-- Inserire il link del repository GitHub in un file `.txt` separato.
-- Preparare la memoria PDF con i dieci punti dell'enunciato.
-- Registrare issue, milestone, commit e revisioni durante lo sviluppo.
-- Usare `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md` per raccogliere prove reali dei requisiti funzionali e non funzionali.
-- Creare una release/tag collegata al commit finale.
-- Compilare e provare l'app su dispositivi o emulatori reali, registrando i risultati effettivi.
-- Modalità individuale confermata dal docente; indicare nella memoria il numero del gruppo assegnato dal corso, se esiste. L'enunciato prevede normalmente gruppi di due o tre.
-
-## Repository e APK
-
-- Repository: <https://github.com/marwaalami-create/PAMN>
-- URL separato per la consegna: GitHub_URL.txt
-- APK debug locale: app/build/outputs/apk/debug/app-debug.apk (non sostituisce le prove manuali).
+No se usan APIs, servicios externos ni imágenes de terceros. Los recursos visuales de `docs/evidence/` son capturas producidas por el emulador durante las pruebas.

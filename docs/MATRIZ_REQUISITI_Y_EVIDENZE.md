@@ -1,32 +1,29 @@
 # Matrice di requisiti ed evidenze
 
-Usare questa matrice per preparare la difesa e completare la memoria. La presenza del codice dimostra l'implementazione, non il suo funzionamento verificato: registrare risultati solo dopo aver eseguito l'app.
+La presenza del codice dimostra l'implementazione; gli esiti qui sotto sono basati su test o schermate realmente osservati il 7 dicembre 2026.
 
-| Requisito | Implementazione attuale | Evidenza da raccogliere |
+| Requisito | Implementazione | Esito / evidenza |
 |---|---|---|
-| RF1 - mostrare attività ordinate per scadenza | `StudyFlowViewModel.addTask`, `HomeScreen`, `TaskScreen` | Superato: inserite date 10, 09 e 08 dicembre dopo una del 07; visualizzate in ordine 07, 08, 09, 10. Vedi `evidence/actividades-ordenadas-espanol.png` |
-| RF2 - creare materie ed evitare duplicati | `StudyFlowViewModel.addSubject`, `AddSubjectDialog` | Superato in emulatore: materia aggiunta; duplicato rifiutato. Vedi `evidence/materia-creata.png` e `evidence/materia-duplicata-rifiutata.png` |
-| RF3 - crear actividades con título/fecha válidos y materia opcional | `AddTaskDialog`, `StudyInputValidator`, selector de materia | Superado: en la interfaz española se rechazó `2026-02-31` con el mensaje «Introduce una fecha válida con el formato AAAA-MM-DD». Ver `evidence/fecha-imposible-rechazada-espanol.png`, `evidence/titolo-vuoto-rifiutato.png` y `evidence/attivita-senza-materia.png` |
-| RF4 - completare e riaprire attività | `StudyFlowViewModel.toggle`, `TaskScreen` | Le due transizioni sono state osservate durante la prova manuale. La cattura `evidence/filtro-completate-vuoto.png` è stata acquisita dopo aver riaperto l'attività, quindi non mostra lo stato completato; rifare quella cattura prima della consegna. |
-| RF5 - filtrar actividades pendientes/completadas | `TaskScreen` | La lista de pendientes está en `evidence/attivita-riaperta.png`. La captura del filtro de completadas está vacía porque se tomó después de reabrir la actividad; guardar otra captura con una actividad completada. |
-| RF6 - avviare, mettere in pausa e azzerare il timer | `FocusScreen` | Superato in emulatore: il timer è sceso da 25:00 a 24:58, si è fermato in pausa e Reset ha ripristinato 25:00. Vedi `evidence/focus-in-pausa.png` e `evidence/focus-reset.png` |
-| RF7 - conservare i dati fra aperture | `LocalStudyStore`, SharedPreferences | Superato in emulatore dopo force-stop e riapertura: attività visibile nella schermata Oggi e materia ancora presente. Vedi `evidence/attivita-persistita.png` e `evidence/materie-persistite.png` |
-| RNF1 - interfaccia leggibile e navigazione coerente | `StudyFlowApp`, `StudyFlowTheme` | Navigazione e schermate principali osservate su `Medium_Phone_API_37.0` (emulator-5554, API 37); vedere le catture in `evidence/` |
-| RNF2 - non bloccare l'interfaccia durante il salvataggio | `LocalStudyStore` con `Dispatchers.IO` | Confermare in esecuzione e descrivere il meccanismo nella difesa |
-| RNF3 - uso locale senza account/server | `LocalStudyStore`, nessun servizio remoto | Verificare permessi e uso senza rete |
-| RNF4 - validare i campi e mostrare errori | `StudyInputValidator`, moduli di inserimento | Test unitari superati; errore titolo vuoto e duplicato materia osservati nell'interfaccia. Errore data non valida ancora da osservare manualmente |
+| RF1 - attività ordinate per scadenza | `StudyFlowViewModel.addTask`, `HomeScreen`, `TaskScreen` | **Superato.** Date 7, 8, 9 e 10 dicembre mostrate in ordine; attività inserite fuori sequenza. `evidence/actividades-ordenadas-espanol.png`. |
+| RF2 - creare materie e rifiutare duplicati | `addSubject`, `AddSubjectDialog` | **Superato in emulatore.** `evidence/materia-creata.png`, `evidence/materia-duplicata-rifiutata.png`. |
+| RF3 - creare attività con titolo/data validi e materia facoltativa | `AddTaskDialog`, `StudyInputValidator` | **Superato.** Titolo e date validi salvati; una attività senza materia salvata; `2026-02-31` rifiutata con messaggio spagnolo in `evidence/fecha-imposible-rechazada-espanol.png`. |
+| RF4 - completare e riaprire attività | `StudyFlowViewModel.toggle`, `TaskScreen` | **Superato.** Stato completato visibile nella schermata spagnola `evidence/actividades-completadas-espanol.png`; flusso di riapertura osservato e documentato in `evidence/attivita-riaperta.png`. |
+| RF5 - filtrare pendenti/completate | `TaskScreen` | **Superato.** Filtro completate con due attività: `evidence/actividades-completadas-espanol.png`; lista pendenti ordinata: `evidence/actividades-ordenadas-espanol.png`. |
+| RF6 - timer avvio/pausa/reset | `FocusScreen` | **Superato anche nella UI spagnola.** 25:00 → 24:53; pausa a 24:47; reset a 25:00. `evidence/enfoque-pausado-espanol.png`, `evidence/enfoque-reinicio-espanol.png`. |
+| RF7 - persistenza dopo riapertura | `LocalStudyStore` | **Superato** dopo force-stop e riapertura; `evidence/attivita-persistita.png`, `evidence/materie-persistite.png`. |
+| RNF1 - navigazione/leggibilità | Compose e `StudyFlowTheme` | Quattro sezioni osservate su AVD telefonico API 37; UI spagnola in `inicio-espanol.png`, `materias-espanol.png`, `enfoque-espanol.png`. Altri form factor e TalkBack non testati. |
+| RNF2 - non bloccare la UI con l'I/O | `LocalStudyStore`, `Dispatchers.IO` | Il codice invia caricamento/salvataggio a IO; non è stato fatto un test prestazionale strumentale. |
+| RNF3 - dati locali senza account/rete | Manifest senza `INTERNET`, `SharedPreferences` privati | La struttura del progetto è offline e non usa servizi remoti; non è stata eseguita una prova dedicata in modalità aereo. |
+| RNF4 - validare i campi e mostrare errori | `StudyInputValidator` e dialoghi | **Superato.** Cinque test unitari; titolo vuoto e duplicato materia osservati; data impossibile osservata nella UI spagnola. |
 
-## Prove automatiche preparate
+## Prove automatiche
 
-`StudyInputValidatorTest` contiene cinque casi: titolo vuoto, titolo valido, data valida, data impossibile e testo aggiuntivo dopo la data. Il 7 dicembre 2026 `testDebugUnitTest` è terminato con 5 test superati e 0 errori. `assembleDebug` è terminato correttamente e ha generato `app/build/outputs/apk/debug/app-debug.apk`.
+`StudyInputValidatorTest` copre titolo vuoto, titolo valido, data valida, data impossibile e testo aggiuntivo dopo la data. Il 7 dicembre 2026 `testDebugUnitTest` è terminato con 5 successi e 0 errori; `assembleDebug` ha creato `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Informazioni da annotare durante le prove
+## Ambiente
 
-- Android Studio, JDK, Gradle risolto e versione Android SDK.
-- Modello del telefono oppure nome e immagine dell'emulatore.
-- Versione Android/API.
-- Data, esito di ciascun caso, problemi riscontrati e correzioni.
+- Emulatore: `Medium_Phone_API_37.0` (`emulator-5554`), Android API 37.
+- Build: Gradle 9.5.0, Android Gradle Plugin 9.3.1, JDK 25.0.4.1, compileSdk 37.1 e targetSdk 36.
+- Interfaccia della versione esaminata: spagnolo (`es-ES` per la formattazione delle date).
 
-## Stato della prova manuale
-
-Il 7 dicembre 2026 l'app è stata eseguita nell'AVD `Medium_Phone_API_37.0` (emulator-5554, API 37). Sono stati verificati i flussi RF2-RF7 descritti sopra. Restano da verificare manualmente l'ordinamento con più scadenze e il rifiuto di una data impossibile; quest'ultimo è coperto dal test unitario. Le immagini in `evidence/` sono catture dell'emulatore durante queste prove.
+In una sessione l'emulatore ha mostrato un avviso di Android System UI; dopo il riavvio è stato possibile completare le prove. Il progetto è rimasto eseguibile. Non si attribuisce quell'avviso all'app senza evidenze.

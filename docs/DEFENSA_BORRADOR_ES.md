@@ -1,24 +1,24 @@
-# Guion de defensa — borrador
+# Guion de defensa — borrador individual
 
-El documento del curso reserva 16 minutos para la defensa, incluidas las preguntas. Como el trabajo está autorizado en modalidad individual, adaptar el ritmo y la demostración a una sola presentadora, siguiendo las indicaciones del profesor.
+Duración del curso: 16 minutos por equipo; para la presentación individual se propone reservar unos 12 minutos para exposición y demostración y 4 minutos para preguntas. Ajustar el ritmo a las instrucciones de la docente.
 
-## Presentación y demostración — unos 12 minutos
+## Presentación y demostración (unos 12 minutos)
 
-1. **Finalidad y usuarios (1 min):** qué problema resuelve StudyFlow y para quién.
-2. **Requisitos y alcance (1 min):** funciones incluidas y decisiones de no incorporar cuenta o servidor.
-3. **Interfaz y navegación (2 min):** mostrar Hoy, Actividades, Materias y Focus.
-4. **Arquitectura y datos (2 min):** Compose, ViewModel, almacenamiento local y operaciones de I/O. La interfaz está en español y no requiere conexión.
-5. **Demo funcional (4 min):** mostrar que las actividades quedan ordenadas por fecha, crear una actividad con fecha inválida para enseñar la validación, marcar una tarea completada, cerrar/abrir y mostrar persistencia; iniciar/pausar/resetear el temporizador.
-6. **Pruebas, desarrollo y conclusión (2 min):** mostrar las cinco pruebas unitarias correctas, la matriz de pruebas manuales, el repositorio y la versión final. Mostrar las capturas del orden cronológico y del rechazo de `2026-02-31` en español. Explicar que el emulador tuvo un aviso de bloqueo de Android System UI, pero se reinició y se completaron esas pruebas. Queda por conseguir una captura correcta del estado completado y del filtro correspondiente.
+1. **Finalidad y público (1 min):** StudyFlow reúne materias, fechas y tareas y permite iniciar un bloque de estudio. Está dirigida a estudiantes.
+2. **Alcance y requisitos (1 min):** mostrar las cuatro secciones, explicar el timer fijo y el trabajo offline; delimitar las funciones que no se implementaron.
+3. **Interfaz (2 min):** recorrer Hoy, Actividades, Materias y Enfoque; señalar que los textos y fechas están en español.
+4. **Arquitectura y datos (2 min):** explicar `MainActivity`, Compose, `StudyFlowViewModel`/`StateFlow`, `LocalStudyStore`, SharedPreferences JSON y `Dispatchers.IO`.
+5. **Demo funcional (4 min):** mostrar actividades ordenadas, filtro de completadas, añadir una actividad sin materia, provocar el rechazo de `2026-02-31`, y luego iniciar, pausar y reiniciar el timer. Mostrar una materia y sus datos persistidos tras reabrir la app.
+6. **Pruebas, desarrollo y conclusión (2 min):** resumir cinco unit tests, pruebas manuales en API 37 e issues #1–#3/milestones 1–3; explicar que la release final aún debe asociarse al commit definitivo, un problema encontrado, los límites del prototipo y el trabajo futuro.
 
-## Preguntas — 3 a 4 minutos
+## Preguntas (3–4 minutos)
 
-Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de arquitectura, límites conocidos, contribuciones propias y uso de IA. La estudiante debe poder explicar el código trabajado y el funcionamiento general.
+Preparar explicaciones claras de la validación de fecha, `StateFlow`, corrutinas y `Dispatchers.IO`, estructura JSON, persistencia, por qué no se necesita servidor, decisión de usar SharedPreferences y posible migración a DataStore, contribuciones personales y uso de ChatGPT.
 
-## Preparación antes de presentar
+## Preparación
 
-- Ensayar una vez con el AVD `Medium_Phone_API_37.0` ya configurado; conservar la app y los datos de demostración preparados.
-- Añadir datos de demo o practicar el recorrido desde una base vacía.
-- Confirmar que la etiqueta/release corresponde al commit entregado.
-- Llevar capturas o un APK de demostración si el entorno de presentación lo requiere.
-- No presentar los resultados de prueba como hechos hasta ejecutarlos.
+- Indicar Grupo P27 y el trabajo individual autorizado; aclarar con la docente la instrucción contradictoria del enlace del repositorio.
+- Iniciar `Medium_Phone_API_37.0` antes de la exposición y mantener preparados datos que permitan mostrar pendientes y completadas.
+- Verificar que la release/tag corresponda al commit final.
+- Llevar `GitHub_URL.txt`, memoria final, código y APK debug si el entorno de presentación lo requiere.
+- Ensayar sin leer las diapositivas y poder explicar el código de cada flujo.

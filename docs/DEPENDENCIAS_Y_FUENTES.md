@@ -1,30 +1,36 @@
 # Dependencias, herramientas y fuentes
 
-## Herramientas y versiones declaradas
+## Versiones declaradas y probadas
 
-Verificar las versiones reales que Gradle resuelva y las instaladas en Android Studio antes de cerrar la memoria.
-
-| Componente | Versión del proyecto | Uso |
+| Componente | Versión | Uso |
 |---|---:|---|
+| Android Studio | AI-262.10968.63.2622.17032966 | IDE y emulador |
+| JDK | 25.0.4.1 | Ejecución de Gradle |
 | Android Gradle Plugin | 9.3.1 | Compilación Android |
-| Gradle Wrapper | 9.5.0 | Construcción reproducible en Windows |
+| Gradle Wrapper | 9.5.0 | Construcción reproducible |
 | Kotlin | 2.4.10 | Lenguaje |
 | Jetpack Compose BOM | 2026.11.01 | Versiones coordinadas de Compose |
 | AndroidX Activity Compose | 1.13.0 | Integración de Compose con Activity |
 | AndroidX Lifecycle | 2.11.1 | ViewModel y estado consciente del ciclo de vida |
 | JUnit | 4.13.2 | Pruebas unitarias |
+| SDK | compileSdk 37.1; targetSdk 36; minSdk 26 | Plataforma Android |
 
-Compilación configurada con API 37.1 (compileSdk 37, minor API 1) y targetSdk 36. El 7 de diciembre de 2026, testDebugUnitTest pasó con 5 pruebas y assembleDebug generó el APK. Los flujos manuales principales se verificaron en `Medium_Phone_API_37.0` (API 37); la evidencia está en `docs/evidence/`. Queda pendiente comprobar visualmente el orden con varias fechas y validar manualmente una fecha imposible.
+Las versiones se declaran en `gradle/libs.versions.toml` y `app/build.gradle.kts`. El 7 de diciembre de 2026 `testDebugUnitTest` pasó con cinco pruebas y `assembleDebug` generó el APK. Las pruebas manuales documentadas se realizaron en `Medium_Phone_API_37.0` (API 37). El registro actualizado está en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
 
-## Fuentes
+## Decisiones sobre datos y servicios
 
-- Android Developers, [configuración de Jetpack Compose](https://developer.android.com/develop/ui/compose/setup).
-- Android Developers, [migración a Kotlin integrado en AGP 9](https://developer.android.com/build/migrate-to-built-in-kotlin): se elimina el plugin `org.jetbrains.kotlin.android` y se configura el destino JVM con `kotlin.compilerOptions`.
-- Android Developers, [versiones mínimas de Android Studio y AGP para API 37.1](https://developer.android.com/build/releases/about-agp) y [sintaxis de versión menor de compile SDK](https://developer.android.com/reference/tools/gradle-api/9.3/com/android/build/api/dsl/CompileSdkSpec).
-- Android Developers, [versiones y compatibilidad del Android Gradle Plugin](https://developer.android.com/build/releases/about-agp).
-- Kotlin, [notas de versiones](https://kotlinlang.org/docs/releases.html).
-- Android Developers, [Compose BOM](https://developer.android.com/develop/ui/compose/bom).
-- Android Developers, [versiones de Activity](https://developer.android.com/jetpack/androidx/releases/activity) y [Lifecycle](https://developer.android.com/jetpack/androidx/releases/lifecycle).
-- Gradle, [repositorio fuente del wrapper](https://github.com/gradle/gradle/tree/v9.5.0/gradle/wrapper), Apache License 2.0.
+La versión almacena listas JSON pequeñas en SharedPreferences privado y hace el acceso en `Dispatchers.IO`. La aplicación funciona sin cuenta, backend, API externa ni permiso de Internet. SharedPreferences se eligió por la sencillez del MVP; Android Developers recomienda DataStore para nuevos desarrollos, por lo que la migración es una mejora futura si la aplicación evoluciona. La limitación se explica en la memoria.
 
-No se han añadido imágenes ni recursos gráficos externos al prototipo inicial.
+No se añaden recursos gráficos de terceros. Las imágenes de `docs/evidence/` son capturas del emulador de la propia aplicación.
+
+## Fuentes oficiales consultadas (7 de diciembre de 2026)
+
+- Android Developers, [Quick start de Jetpack Compose](https://developer.android.com/develop/ui/compose/setup).
+- Android Developers, [Guía de arquitectura de aplicaciones](https://developer.android.com/topic/architecture).
+- Android Developers, [SharedPreferences y datos de aplicación](https://developer.android.com/training/data-storage/shared-preferences) (incluye la recomendación de DataStore para nuevos proyectos).
+- Android Developers, [Kotlin integrado en AGP 9](https://developer.android.com/build/migrate-to-built-in-kotlin).
+- Android Developers, [compatibilidad y versiones de Android Gradle Plugin](https://developer.android.com/build/releases/about-agp).
+- Kotlin, [coroutines](https://kotlinlang.org/docs/coroutines-overview.html).
+- Gradle 9.5, [Gradle Wrapper](https://docs.gradle.org/9.5.0/userguide/gradle_wrapper.html) y [código fuente del wrapper](https://github.com/gradle/gradle/tree/v9.5.0/gradle/wrapper) (Apache License 2.0).
+
+Las librerías de AndroidX, Compose, Kotlin y JUnit usan las licencias publicadas por sus respectivos proyectos. El repositorio incluye el Gradle Wrapper estándar; no se incluyen credenciales.

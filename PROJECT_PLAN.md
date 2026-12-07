@@ -1,72 +1,55 @@
 # Piano del progetto StudyFlow
 
-## Problema e obiettivo
+## Problema, utenti e obiettivo
 
-Aiutare uno studente a tenere in un unico posto le materie, le attività da completare e le relative scadenze, con un timer per le sessioni di studio.
+StudyFlow aiuta una studentessa a tenere in un unico posto materie, attività da completare e scadenze, con un timer di studio da 25 minuti. Il progetto è individuale, con autorizzazione della docente. L'app è per Android e la sua interfaccia è in spagnolo.
 
-## Attori
+## Perimetro effettivamente realizzato
 
-- Studente: gestisce le proprie materie, pianifica attività, aggiorna lo stato e avvia sessioni di studio.
+- Quattro sezioni: Hoy, Actividades, Materias ed Enfoque.
+- Creazione di materie senza duplicati.
+- Creazione di attività con titolo, scadenza e materia facoltativa.
+- Ordinamento cronologico, filtro pendenti/completate e riapertura di un'attività.
+- Timer iniziale di 25 minuti con avvio, pausa e reset.
+- Persistenza locale delle materie e delle attività.
 
-## Requisiti funzionali
+Decisioni di perimetro: il colore delle materie e la durata personalizzata dell'attività, presenti nell'idea iniziale, non sono entrati nell'MVP. La materia è testuale, il timer ha durata fissa e non ci sono account, server, notifiche o sincronizzazione. La selezione della lingua non è configurabile: i testi sono in spagnolo.
 
-- RF1: visualizzare le attività in ordine di scadenza.
-- RF2: aggiungere una materia con nome e colore.
-- RF3: aggiungere un'attività con titolo, materia e scadenza.
-- RF4: segnare un'attività come completata e riaprirla.
-- RF5: visualizzare le materie registrate.
-- RF6: avviare, mettere in pausa e azzerare un timer di studio.
-- RF7: conservare materie e attività dopo la chiusura dell'app.
+## Requisiti verificati
 
-## Requisiti non funzionali
+| ID | Requisito | Esito osservato |
+|---|---|---|
+| RF1 | Ordinare le attività per scadenza | Superato: le date 7, 8, 9 e 10 dicembre appaiono in ordine anche se inserite fuori sequenza. |
+| RF2 | Creare materie e rifiutare i duplicati | Superato in emulatore; evidenze in `docs/evidence/materia-creata.png` e `materia-duplicata-rifiutata.png`. |
+| RF3 | Creare attività con titolo/data validi, materia facoltativa | Superato; data impossibile `2026-02-31` rifiutata con messaggio in spagnolo. |
+| RF4 | Completare e riaprire un'attività | Superato: le attività di prova sono visibili nel filtro completate; il flusso di riapertura è stato osservato. |
+| RF5 | Filtrare attività pendenti/completate | Superato; schermata spagnola del filtro completate archiviata. |
+| RF6 | Avviare, mettere in pausa e azzerare il timer | Superato: avvio, conto alla rovescia (25:00 → 24:53), pausa e reset a 25:00. |
+| RF7 | Conservare i dati dopo aver chiuso/riaperto l'app | Superato con force-stop e riapertura; vedi `docs/evidence/attivita-persistita.png` e `materie-persistite.png`. |
 
-- RNF1: interfaccia leggibile su schermi Android comuni.
-- RNF2: la UI resta reattiva durante l'accesso ai dati.
-- RNF3: i dati dello studente restano sul dispositivo e non richiedono un account.
-- RNF4: validare i campi obbligatori e mostrare errori comprensibili.
+## Requisiti non funzionali e limiti di verifica
 
-## Schermate
+- RNF1: layout e navigazione osservati su un emulatore telefonico API 37; non è stata verificata la resa su tablet, TalkBack o altre dimensioni.
+- RNF2: serializzazione e lettura/scrittura passano da `Dispatchers.IO`; il progetto non include una prova strumentale dei tempi di risposta.
+- RNF3: nessuna API di rete o permesso INTERNET nel manifest; i dati rimangono in SharedPreferences private. Non è stato eseguito un test dedicato in modalità aereo.
+- RNF4: validatore con cinque unit test e messaggi d'errore verificati nell'interfaccia.
 
-1. Dashboard: attività in arrivo e accesso rapido al timer.
-2. Attività: elenco, filtro completate/in corso e azione di completamento.
-3. Materie: elenco e creazione.
-4. Nuova attività: form con titolo, materia, data e durata.
-5. Timer: avvio, pausa e reset.
+## Architettura e dati
 
-## Architettura proposta
+`MainActivity` ospita Jetpack Compose. `StudyFlowViewModel` espone `StudyFlowState` via `StateFlow`, applica le modifiche e delega la persistenza a `LocalStudyStore`. Quest'ultimo conserva array JSON di `StudyTask` e `StudySubject` in SharedPreferences private; le operazioni avvengono in `Dispatchers.IO`. Il timer è stato UI e si resetta a 25 minuti; non viene salvato.
 
-Compose UI -> ViewModel (stato e validazione) -> Repository (lettura/scrittura) -> archivio locale Android. La persistenza locale è sufficiente per un'agenda personale offline; l'assenza di server e autenticazione va motivata nella memoria.
+## Test automatici
 
-```mermaid
-flowchart LR
-  UI[Jetpack Compose UI] --> VM[StudyFlowViewModel]
-  VM --> Store[LocalStudyStore]
-  Store --> Prefs[SharedPreferences JSON]
-```
+`StudyInputValidatorTest`: 5 casi superati (titolo vuoto, titolo valido, data valida, data impossibile e suffisso non ammesso). `testDebugUnitTest` e `assembleDebug` sono passati il 7 dicembre 2026.
 
-## Piano di lavoro GitHub
+## Piano di sviluppo e cambiamenti
 
-1. Analisi e design: requisiti, wireframe, issue e milestone.
-2. Implementazione: scheletro UI, materie, attività, persistenza, timer.
-3. Verifica: casi normali, input errati, riavvio app e casi limite del timer.
-4. Consegna: correzioni, README, memoria, tag/release e demo.
+1. Analisi e definizione del perimetro StudyFlow.
+2. Implementazione dell'MVP Android/Kotlin e persistenza.
+3. Prove manuali e automatiche nell'emulatore.
+4. Traduzione della UI in spagnolo su richiesta dell'autrice.
+5. Memoria, difesa, revisione finale e release in corso (issue #3).
 
-Registrare contributi individuali reali; non inventare commit, prove, risultati o uso di IA.
+Le milestone e le issue GitHub sono state formalizzate alla chiusura del MVP il 7 dicembre 2026, senza retrodatazione: milestone 1 e 2 chiuse; milestone 3 aperta. Il numero di gruppo è P27, con autorizzazione della docente per il lavoro individuale.
 
-## Casi di prova da eseguire e documentare
-
-| ID | Azione | Risultato atteso | Risultato osservato |
-|---|---|---|---|
-| T1 | Creare una materia valida | La materia appare nell'elenco | Da compilare dopo la prova |
-| T2 | Salvare un'attività completa | Appare nell'elenco ordinata per scadenza | Da compilare dopo la prova |
-| T3 | Salvare senza titolo | Il form segnala il campo obbligatorio | Da compilare dopo la prova |
-| T4 | Completare e riaprire un'attività | Lo stato cambia correttamente | Da compilare dopo la prova |
-| T5 | Chiudere e riaprire l'app | Materie e attività restano salvate | Da compilare dopo la prova |
-| T6 | Avviare, mettere in pausa e resettare il timer | Il conto alla rovescia segue i comandi | Da compilare dopo la prova |
-| T7 | Creare una materia con nome già presente | L'app segnala il duplicato e non lo salva | Da compilare dopo la prova |
-| T8 | Creare un'attività senza materia | L'attività appare con “Senza materia” | Da compilare dopo la prova |
-| T9 | Inserire due date e consultare l'elenco | Le attività sono ordinate dalla più vicina | Da compilare dopo la prova |
-
-## Nota per la memoria
-
-Questo piano è una bozza. Aggiornare schermate, architettura, strumenti, prove, contributi e risultati affinché descrivano l'app realmente realizzata.
+Le fasi 1-4 hanno evidenze nel repository e nella cronologia Git. Issue #1 e #2 e milestone 1 e 2 sono chiuse; issue #3 e milestone 3 tracciano la consegna. Non si sono usati branch o pull request perché il lavoro è individuale. Le date del registro di prova corrispondono al 7 dicembre 2026.

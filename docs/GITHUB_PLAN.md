@@ -1,34 +1,25 @@
-# Piano GitHub da completare
+# Plan GitHub y seguimiento PAMN
 
-La cartella è collegata al repository pubblico https://github.com/marwaalami-create/PAMN. La cronologia dei commit è stata pubblicata; issue e milestone devono ancora essere create su GitHub.
+Repositorio público para el acceso de la docente: https://github.com/marwaalami-create/PAMN. La rama `main` conserva commits progresivos con mensajes descriptivos. El seguimiento con issues y milestones se formalizó el 7 de diciembre de 2026, al cierre del MVP; las fechas no se retrofecharon. El proceso previo se puede observar en el historial Git.
 
-## Milestone 1 — Analisi e design
+## Milestones
 
-- [x] Confermare con il docente la modalità individuale (autorizzazione confermata dall'autrice).
-- [ ] Confermare i requisiti e il perimetro MVP.
-- [ ] Preparare i wireframe delle schermate.
+- [M1 — Análisis y MVP StudyFlow](https://github.com/marwaalami-create/PAMN/milestone/1) — cerrada.
+- [M2 — Validación y UI en español](https://github.com/marwaalami-create/PAMN/milestone/2) — cerrada.
+- [M3 — Entrega final PAMN](https://github.com/marwaalami-create/PAMN/milestone/3) — abierta.
 
-## Milestone 2 — MVP Android
+## Issues
 
-- [x] Configurare il progetto Kotlin e Compose.
-- [x] Implementare materie e attività.
-- [x] Salvare e ricaricare dati locali.
-- [x] Implementare timer e navigazione.
+- [#1 Definir alcance y completar el MVP StudyFlow](https://github.com/marwaalami-create/PAMN/issues/1) — cerrada; vinculada con M1.
+- [#2 Validar flujos manuales y la interfaz española](https://github.com/marwaalami-create/PAMN/issues/2) — cerrada; vinculada con M2.
+- [#3 Completar y publicar la entrega PAMN](https://github.com/marwaalami-create/PAMN/issues/3) — abierta; vinculada con M3. Reúne aclaración del enlace, revisión personal, demo y release.
 
-## Milestone 3 — Verifica e consegna
+## Estado y contribuciones
 
-- [x] Sincronizzare il progetto e compilare l'APK debug con Gradle.
-- [x] Eseguire i test automatici (5/5 superati).
-- [ ] Completare le prove manuali nell'emulatore o su un telefono.
-- [x] Aggiornare README e bozza memoria con i risultati automatici.
-- [ ] Aggiornare memoria e guion dopo le prove manuali.
-- [ ] Preparare demo, tag/release e file `.txt` con il link al repo.
-- [x] Verificare che il repository pubblico sia accessibile senza login.
+- Proyecto individual del grupo P27, autorizado por la docente.
+- Cinco pruebas unitarias, compilación y pruebas manuales descritas en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
+- No se usaron pull requests porque no había equipo.
+- `GitHub_URL.txt` contiene el enlace separado para el aula virtual.
+- La etiqueta/release final se creará después de cerrar la memoria y asociará el APK/commit definitivos.
 
-## Evidenze da mantenere
-
-- Creare commit piccoli e descrittivi mentre il lavoro evolve.
-- Usare pull request per revisionare cambiamenti significativi, se si lavora con altre persone.
-- Collegare i commit alle issue quando possibile.
-- Conservare la release finale e il commit consegnato.
-- Registrare i contributi effettivi; non retrodatare o inventare attività.
+El enunciado contradice en dos líneas si la URL debe aparecer en la memoria además del archivo TXT. Se ha incluido en ambos borradores hasta que la docente confirme la interpretación.

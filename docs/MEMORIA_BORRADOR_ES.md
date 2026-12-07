@@ -1,102 +1,110 @@
-# Memoria del trabajo final PAMN — borrador
+# Memoria del trabajo final PAMN — borrador para revisión
 
 **Nombre de la aplicación:** StudyFlow
-**Modalidad:** individual, autorizada por el docente
+**Modalidad:** individual, autorizada por la docente
+**Grupo:** P27 — trabajo individual autorizado por la docente
 **Plataforma:** Android, Kotlin y Jetpack Compose
 **Repositorio:** https://github.com/marwaalami-create/PAMN
+**Fecha de las pruebas registradas:** 7 de diciembre de 2026
 
-> Borrador pendiente. Sustituir los campos restantes entre corchetes. El trabajo se realiza individualmente, con autorización confirmada por el docente. Las pruebas manuales realizadas en el emulador están registradas abajo; los casos no ejecutados siguen marcados como pendientes.
+> Borrador. El enunciado contiene dos instrucciones contradictorias sobre incluir el enlace al repositorio también en la memoria; se conserva además en `GitHub_URL.txt`. Confirmar con la docente ese punto antes de entregar. La estudiante pertenece al grupo P27 y cuenta con autorización para realizar el trabajo individualmente.
 
 ## 1. Introducción y objetivos
 
-StudyFlow es una aplicación para ayudar a estudiantes a organizar materias, tareas y fechas de entrega, y a iniciar sesiones de estudio con un temporizador. El público objetivo son estudiantes que necesitan una agenda de estudio sencilla y disponible sin conexión.
+StudyFlow es una agenda de estudio para estudiantes. Reúne materias, actividades con fecha de entrega, tareas pendientes o completadas y un temporizador de concentración. Su objetivo es facilitar una vista rápida de las próximas obligaciones y un inicio sencillo de sesión de estudio.
 
-El alcance inicial incluye creación de materias y tareas, consulta de tareas pendientes y completadas, persistencia local y un temporizador de 25 minutos. No incluye cuentas, sincronización entre dispositivos ni servicios remotos.
+El público objetivo son estudiantes que quieren organizar su trabajo desde el teléfono. El prototipo se ejecuta en Android y funciona sin cuenta y sin conexión. El alcance entregado incluye la creación de materias y actividades, la asignación opcional de materia, el orden por fecha, el cambio de estado, la persistencia local y un temporizador fijo de 25 minutos.
 
 ## 2. Análisis de requisitos
 
-### Requisitos funcionales
+**Actora:** una estudiante que crea materias, añade actividades, consulta fechas y actualiza su progreso.
 
-- RF1: mostrar las tareas ordenadas por fecha de entrega.
-- RF2: crear materias evitando nombres vacíos o duplicados.
-- RF3: crear tareas con título y fecha válidos; la materia es opcional.
-- RF4: marcar una tarea como completada y volver a abrirla.
-- RF5: filtrar tareas pendientes y completadas.
-- RF6: iniciar, pausar y reiniciar el temporizador.
-- RF7: conservar los datos después de cerrar y volver a abrir la aplicación.
+| ID | Requisito funcional | Verificación |
+|---|---|---|
+| RF1 | Mostrar actividades ordenadas por fecha de entrega. | Fechas 7–10 de diciembre ordenadas en el emulador. |
+| RF2 | Crear materias y evitar nombres vacíos o duplicados. | Alta y rechazo de duplicado observados. |
+| RF3 | Crear actividades con título y fecha válidos; la materia es opcional. | Alta válida, alta sin materia y rechazo de 2026-02-31 observados. |
+| RF4 | Marcar una actividad completada y volver a abrirla. | Transiciones observadas; filtro con actividades completadas capturado. |
+| RF5 | Filtrar actividades pendientes y completadas. | Ambos estados visibles durante la prueba. |
+| RF6 | Iniciar, pausar y reiniciar el temporizador. | 25:00 → 24:53, pausa a 24:47 y reset a 25:00. |
+| RF7 | Conservar materias y actividades tras cerrar y abrir. | Datos visibles tras force-stop y reapertura. |
 
-### Requisitos no funcionales
-
-- RNF1: mantener los datos en el dispositivo y poder usar la aplicación sin conexión.
-- RNF2: realizar las operaciones de almacenamiento fuera del hilo de interfaz.
-- RNF3: validar entradas y mostrar mensajes claros.
-- RNF4: mantener una navegación comprensible en los tamaños de pantalla probados.
+**Requisitos no funcionales:** navegación comprensible, mensajes de validación, almacenamiento local y operaciones de I/O fuera del hilo de UI. El uso de red, cuentas, autenticación y notificaciones no es necesario para el alcance personal definido.
 
 ## 3. Diseño de interfaz y experiencia de usuario
 
-La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y Enfoque. La interfaz visible y los mensajes están en español; las fechas se muestran con el formato local español. Las capturas reales están en `docs/evidence/`, incluidas la pantalla inicial, el formulario y la lista ordenada. Completar la comparación con los prototipos iniciales y comentar legibilidad y accesibilidad básica.
+La barra inferior conduce a Hoy, Actividades, Materias y Enfoque. Los formularios permiten añadir materias y actividades; el selector de actividades separa pendientes de completadas. La interfaz se tradujo al español y las fechas se formatean con `es-ES`. No hay selector de idioma: la versión actual usa textos españoles fijos.
 
-La paleta personalizada combina azul índigo para la acción principal, verde azulado para acciones secundarias y fondos claros para conservar contraste y legibilidad.
+El tema usa fondos claros, azul índigo para la acción principal y verde azulado para la sección seleccionada. El formulario muestra errores junto al campo inválido. Las capturas reales de Hoy, Actividades, Materias, Enfoque y validaciones se conservan en `docs/evidence/`.
 
-**Prototipos/capturas:** [insertar]
-**Cambios de diseño:** [describir según el desarrollo real]
+No se guardó un prototipo formal anterior a la implementación. Para la entrega se añadirá un wireframe reconstruido desde los requisitos y se identificará como reconstrucción, no como evidencia de un diseño previo. Las pruebas de legibilidad se limitaron a un teléfono virtual; TalkBack, contraste medido y tabletas no se evaluaron.
 
 ## 4. Arquitectura de la aplicación
 
-La interfaz se desarrolla con Jetpack Compose. `StudyFlowViewModel` mantiene el estado observable y aplica las operaciones de alta y cambio de estado. `LocalStudyStore` serializa y guarda los datos localmente mediante preferencias de Android; las operaciones se ejecutan en `Dispatchers.IO`. Los modelos principales son `StudyTask`, `StudySubject` y `StudyFlowState`.
+`MainActivity` aloja una interfaz de una sola actividad construida con Jetpack Compose. `StudyFlowViewModel` mantiene `StudyFlowState` mediante `StateFlow`, ordena las listas y procesa altas y cambios de estado. `LocalStudyStore` lee y escribe las listas JSON en `SharedPreferences` privado. Las operaciones de acceso y serialización se ejecutan mediante `Dispatchers.IO`.
 
-Insertar un diagrama que muestre: Compose UI → ViewModel → LocalStudyStore → SharedPreferences. Verificar y actualizar este diagrama con la arquitectura final.
+```mermaid
+flowchart LR
+  UI[Compose UI] --> VM[StudyFlowViewModel / StateFlow]
+  VM --> Store[LocalStudyStore]
+  Store --> Prefs[SharedPreferences privado / JSON]
+```
+
+La división separa presentación, estado y almacenamiento. Es suficiente para un prototipo individual y de datos reducidos; una evolución con más entidades podría introducir un repositorio y DataStore o una base de datos.
 
 ## 5. Gestión y persistencia de datos
 
-La aplicación guarda listas de materias y tareas en el almacenamiento privado de la aplicación. Cada tarea contiene identificador, título, materia, fecha y estado de finalización. Cada materia contiene identificador y nombre. Se eligió almacenamiento local por el volumen reducido y el uso individual sin necesidad de sincronización.
+`StudyTask` contiene identificador, título, materia, fecha en milisegundos y estado de finalización. `StudySubject` contiene identificador y nombre. `StudyFlowState` contiene ambas listas y el indicador de carga.
+
+Las listas se serializan como arrays JSON en dos claves de SharedPreferences dentro del almacenamiento privado. No se usa base de datos porque el volumen es pequeño y no hay consultas relacionales ni sincronización. Android Developers recomienda DataStore para proyectos nuevos; mantener SharedPreferences en este MVP simplifica el alcance, pero es una limitación técnica conocida y una posible migración futura. El temporizador no persiste y se reinicia a 25 minutos al volver a Enfoque.
 
 ## 6. Desarrollo e implementación
 
-El proyecto utiliza Kotlin, Android SDK, Jetpack Compose, Material 3, ViewModel y corrutinas. La serialización JSON se realiza en operaciones asíncronas sobre `Dispatchers.IO`. Entorno verificado el 7 de diciembre de 2026: Android Studio build AI-262.10968.63.2622.17032966, JDK 25.0.4.1, Gradle 9.5.0, AGP 9.3.1, API de compilación 37.1 y targetSdk 36.
+El código se organiza en `ui` (pantallas y tema), `model` (modelos y validador), `data` (almacén local), `StudyFlowViewModel` y `MainActivity`. Se utiliza Kotlin, Android SDK, Jetpack Compose, Material 3, AndroidX Lifecycle, corrutinas y JUnit. No se conectan servicios, APIs ni recursos externos.
 
-**Estructura del proyecto:** `MainActivity` y `StudyFlowViewModel` en `it.studyflow.app`; `LocalStudyStore` en `data`; modelos y validador en `model`; pantallas y tema en `ui`.
-**Decisiones técnicas y problemas resueltos:** AGP 9 integra Kotlin; se retiró el plugin Android Kotlin duplicado y se configuró el JVM target en `kotlin.compilerOptions`. Las dependencias requieren compile SDK 37.1; se mantiene targetSdk 36.
+Versiones registradas: Android Studio AI-262.10968.63.2622.17032966, JDK 25.0.4.1, Gradle Wrapper 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.10, Compose BOM 2026.11.01, compileSdk 37.1, targetSdk 36 y minSdk 26. La UI fija en español reside en `StudyFlowApp.kt`; el formateo de fechas usa `Locale.forLanguageTag("es-ES")`.
+
+El acceso a almacenamiento se realiza en `Dispatchers.IO` para no detener la interfaz. La rama `main` reúne el trabajo. Durante la primera sincronización hubo que alinear Android Gradle Plugin, Kotlin y el compile SDK de las dependencias. En una sesión el emulador mostró un aviso de bloqueo de Android System UI; tras reiniciarlo se completaron las verificaciones, por lo que no se atribuye el aviso a la aplicación.
 
 ## 7. Pruebas y validación
 
-Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fallos y 0 errores (título vacío, título válido, fecha válida, fecha imposible y texto sobrante tras la fecha). `assembleDebug` también terminó correctamente. La prueba manual se realizó en `Medium_Phone_API_37.0` (emulator-5554, API 37), después de completar la sincronización de Gradle y arrancar la app desde Android Studio. Las capturas se guardan en `docs/evidence/`.
+Las cinco pruebas unitarias del validador pasaron el 7 de diciembre de 2026. `assembleDebug` generó el APK. La prueba manual se hizo en `Medium_Phone_API_37.0`, Android API 37.
 
-| ID | Caso | Resultado esperado | Resultado observado | Dispositivo/versión |
-|---|---|---|---|---|
-| T1 | Crear materia válida | Aparece en la lista | Superado; aparece “matematica” | Emulador API 37; `evidence/materia-creata.png` |
-| T2 | Crear tarea con título y fecha | Aparece en la lista | Superado; guardada para el 7 de diciembre | Emulador API 37; `evidence/attivita-senza-materia.png` |
-| T3 | Guardar tarea sin título | Se muestra validación | Superado; aparece “Inserisci un titolo.” | Emulador API 37; `evidence/titolo-vuoto-rifiutato.png` |
-| T4 | Introducir fecha inexistente | Se rechaza la fecha | Superado en español: `2026-02-31` fue rechazado con un mensaje en español | Emulador API 37; `evidence/fecha-imposible-rechazada-espanol.png` |
-| T5 | Completar y reabrir tarea | Cambia entre listas | Ambas transiciones se observaron durante la prueba. Falta capturar la tarea mientras está completada: la captura actual del filtro aparece vacía porque se tomó después de reabrirla. | Emulador API 37; `evidence/attivita-riaperta.png`, `evidence/filtro-completate-vuoto.png` |
-| T6 | Cerrar y volver a abrir la app | Los datos siguen guardados | Superado tras force-stop y reapertura | Emulador API 37; `evidence/attivita-persistita.png`, `evidence/materie-persistite.png` |
-| T7 | Iniciar, pausar y reiniciar timer | El contador responde | Superado; 25:00 → 24:58 → pausa → reset a 25:00 | Emulador API 37; `evidence/focus-in-pausa.png`, `evidence/focus-reset.png` |
-| T8 | Crear tarea seleccionando “Sin materia” | Se guarda sin asignatura aunque existan materias | Superado; tarea guardada con “Senza materia” | Emulador API 37; `evidence/attivita-senza-materia.png` |
+| Caso | Resultado esperado | Resultado observado |
+|---|---|---|
+| Crear materia y evitar duplicado | Materia visible; el duplicado se rechaza | Superado; evidencias en `docs/evidence/materia-creata.png` y `materia-duplicata-rifiutata.png`. |
+| Crear actividad y ordenarla | Se guarda con fecha y queda en orden cronológico | Superado; cuatro fechas (7–10 dic), `actividades-ordenadas-espanol.png`. |
+| Introducir fecha inexistente | Se rechaza y se explica el formato | Superado; `2026-02-31` rechazada en español, `fecha-imposible-rechazada-espanol.png`. |
+| Completar, filtrar y reabrir | Cambia de lista y vuelve a pendientes al reabrir | Superado; `actividades-completadas-espanol.png` más `attivita-riaperta.png`. |
+| Cerrar y abrir | Los datos siguen disponibles | Superado con force-stop y reapertura; capturas de persistencia en `docs/evidence/`. |
+| Temporizador | Cuenta, se pausa y se reinicia | Superado en español; `enfoque-pausado-espanol.png` y `enfoque-reinicio-espanol.png`. |
 
-La ordenación se verificó visualmente en la compilación española: las fechas 7, 8, 9 y 10 de diciembre aparecen en orden cronológico aunque se añadieron fuera de orden. La compilación española rechazó también la fecha imposible `2026-02-31` y mostró el error en español. Las capturas están en `docs/evidence/actividades-ordenadas-espanol.png` y `docs/evidence/fecha-imposible-rechazada-espanol.png`.
-
-En una sesión posterior, el emulador mostró un aviso de bloqueo de Android System UI. Tras reiniciarlo, se pudieron completar las verificaciones de orden y validación en español. Es un problema del entorno de emulación y no se atribuye a StudyFlow. Antes de entregar, volver a capturar el estado de una tarea completada y su filtro, que actualmente carecen de evidencia visual adecuada.
+La matriz completa, las evidencias automáticas y las limitaciones de prueba se encuentran en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`. No se hicieron pruebas de UI instrumentadas ni compatibilidad en varios tamaños o versiones de Android.
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 
-La rama main contiene commits descriptivos para la configuración, implementación y documentación. El repositorio público PAMN está en https://github.com/marwaalami-create/PAMN. Aún hay que organizar issues e hitos y preparar la release final. El enunciado prevé normalmente equipos de dos o tres estudiantes; el docente ha confirmado la autorización para realizar este trabajo individualmente.
+El trabajo se organizó en análisis, MVP, validación y preparación de entrega. La docente autorizó el desarrollo individual. La cronología Git conserva commits progresivos de configuración, implementación y documentación; al ser un proyecto individual no se utilizaron pull requests. El seguimiento se formalizó el 7 de diciembre de 2026, al cierre del MVP, sin retrofechar issues: [issue #1 — análisis y MVP](https://github.com/marwaalami-create/PAMN/issues/1) y [issue #2 — pruebas y UI española](https://github.com/marwaalami-create/PAMN/issues/2) están cerradas; [issue #3 — entrega final](https://github.com/marwaalami-create/PAMN/issues/3) sigue abierta. Las milestones son [M1](https://github.com/marwaalami-create/PAMN/milestone/1), [M2](https://github.com/marwaalami-create/PAMN/milestone/2) y [M3](https://github.com/marwaalami-create/PAMN/milestone/3). La release final sigue pendiente del cierre de la memoria.
 
-**Autora y contribuciones:** trabajo realizado por una estudiante en modalidad individual, autorizada por el docente. Completar el nombre y describir las contribuciones propias según las instrucciones de entrega.
-**Planificación y cambios:** [completar]
-**Enlaces GitHub:** [completar]
+La autora definió la idea StudyFlow, eligió Android/Kotlin debido a que trabaja en Windows sin Mac, y pidió que la interfaz final estuviera en español. ChatGPT asistió en la estructura inicial, cambios de código, traducción, pruebas, documentación y preparación de la defensa. La contribución y comprensión personal del código se deben revisar y describir con precisión antes de presentar.
 
 ## 9. Uso de herramientas de IA generativa
 
-Se utilizó ChatGPT como apoyo para proponer StudyFlow, organizar requisitos y preparar una primera estructura de código y documentación. La autora debe revisar, adaptar y probar cada aportación, y explicar las decisiones durante la defensa. Añadir ejemplos representativos de instrucciones y resultados, e indicar qué partes se modificaron o descartaron. La responsabilidad del código final corresponde a la autora.
+Se utilizó ChatGPT/Codex para explicar el enunciado, proponer y estructurar StudyFlow, preparar componentes Kotlin/Compose y la persistencia, revisar mensajes de validación, traducir la interfaz al español, formular casos de prueba y redactar documentación y guion de defensa.
+
+Ejemplos representativos de instrucciones: «spiegami in italiano che devo fare», «aiutami a fare tutto», «StudyFlow», «Passiamo ad Android / Kotlin» y «ma l'app può essere messa in spagnolo?». Los resultados incluyeron el esqueleto funcional, la traducción, los cinco unit tests y los borradores. La decisión de cambiar de iOS a Android respondió a la disponibilidad de Windows; la UI en español se verificó en el emulador. El código y los documentos son responsabilidad de la estudiante: debe leerlos, adaptarlos y explicar decisiones y resultados en la defensa; no se deben presentar como autoría personal cambios que no comprenda.
 
 ## 10. Conclusiones y trabajo futuro
 
-Completar después de las pruebas: valorar qué objetivos se cumplieron con evidencias, describir dificultades y aprendizajes, y separar las funciones realmente entregadas de las mejoras futuras, como notificaciones, selección de materias y resúmenes de tiempo de estudio.
+La versión actual cubre el recorrido principal propuesto: organizar materias y actividades, ordenar por fecha, filtrar el progreso, conservar datos localmente y usar un temporizador. La compilación, cinco unit tests y las pruebas manuales descritas ofrecen evidencia del funcionamiento en un emulador API 37. El alcance se mantuvo pequeño y disponible sin red.
+
+Las limitaciones actuales son el timer fijo y no persistente, los textos en una única lengua y el almacenamiento SharedPreferences pese a la recomendación de DataStore. Como trabajo futuro se proponen un selector de idioma mediante recursos Android, DataStore, notificaciones de vencimiento, pruebas de UI, accesibilidad y validación en más tamaños de pantalla. La estudiante debe añadir una reflexión personal sobre los aprendizajes y dificultades experimentadas antes de entregar.
 
 ## Fuentes
 
-- Android Developers, documentación oficial de Jetpack Compose y Android: [añadir páginas consultadas].
-- Kotlin Documentation: [añadir páginas consultadas].
-- Android Developers y Kotlin: consultar `DEPENDENCIAS_Y_FUENTES.md` y verificar las versiones reales al compilar.
-- Gradle Wrapper 9.5.0, obtenido del repositorio oficial Gradle; Apache License 2.0.
-- No se han añadido imágenes ni recursos gráficos externos al prototipo inicial.
+- Android Developers, [Quick start de Jetpack Compose](https://developer.android.com/develop/ui/compose/setup).
+- Android Developers, [Guía de arquitectura de aplicaciones](https://developer.android.com/topic/architecture).
+- Android Developers, [SharedPreferences y datos de aplicación](https://developer.android.com/training/data-storage/shared-preferences).
+- Android Developers, [Kotlin integrado en AGP 9](https://developer.android.com/build/migrate-to-built-in-kotlin) y [versiones del Android Gradle Plugin](https://developer.android.com/build/releases/about-agp).
+- Kotlin, [coroutines](https://kotlinlang.org/docs/coroutines-overview.html).
+- Gradle, [Gradle Wrapper 9.5](https://docs.gradle.org/9.5.0/userguide/gradle_wrapper.html).
+- Fechas de consulta y dependencias: 7 de diciembre de 2026; versiones exactas en `docs/DEPENDENCIAS_Y_FUENTES.md`.
