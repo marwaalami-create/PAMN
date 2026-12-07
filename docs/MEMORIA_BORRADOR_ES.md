@@ -1,12 +1,11 @@
 # Memoria del trabajo final PAMN — borrador
 
 **Nombre de la aplicación:** StudyFlow
-**Número del grupo:** [indicar el número asignado por la asignatura, si existe]
-**Tamaño del grupo:** 1 (modalidad individual confirmada por el docente)
+**Modalidad:** individual, autorizada por el docente
 **Plataforma:** Android, Kotlin y Jetpack Compose
 **Repositorio:** https://github.com/marwaalami-create/PAMN
 
-> Borrador pendiente. Sustituir los campos restantes entre corchetes. Las pruebas manuales realizadas en el emulador están registradas abajo; los casos no ejecutados siguen marcados como pendientes.
+> Borrador pendiente. Sustituir los campos restantes entre corchetes. El trabajo se realiza individualmente, con autorización confirmada por el docente. Las pruebas manuales realizadas en el emulador están registradas abajo; los casos no ejecutados siguen marcados como pendientes.
 
 ## 1. Introducción y objetivos
 
@@ -76,17 +75,19 @@ Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fa
 
 La ordenación de varias tareas con fechas distintas queda pendiente de verificación visual.
 
+En una sesión posterior, el emulador mostró un bloqueo de Android System UI al intentar interactuar. Este problema del entorno impidió continuar algunas pruebas visuales; no se atribuye a StudyFlow. Repetirlas en un emulador estable antes de entregar.
+
 ## 8. Proceso de desarrollo y gestión del proyecto
 
-La rama main contiene commits descriptivos para la configuración, implementación y documentación. El repositorio público PAMN está en https://github.com/marwaalami-create/PAMN. Aún hay que organizar issues e hitos y preparar la release final. El enunciado prevé equipos de dos o tres; el docente ha confirmado la autorización para entregar individualmente.
+La rama main contiene commits descriptivos para la configuración, implementación y documentación. El repositorio público PAMN está en https://github.com/marwaalami-create/PAMN. Aún hay que organizar issues e hitos y preparar la release final. El enunciado prevé normalmente equipos de dos o tres estudiantes; el docente ha confirmado la autorización para realizar este trabajo individualmente.
 
-**Equipo y contribuciones:** trabajo realizado individualmente por una estudiante, con modalidad individual confirmada por el docente. El enunciado prevé normalmente grupos de dos o tres estudiantes. Añadir el nombre y la contribución en esta sección según las instrucciones de entrega, sin incluir nombres en la portada.
+**Autora y contribuciones:** trabajo realizado por una estudiante en modalidad individual, autorizada por el docente. Completar el nombre y describir las contribuciones propias según las instrucciones de entrega.
 **Planificación y cambios:** [completar]
 **Enlaces GitHub:** [completar]
 
 ## 9. Uso de herramientas de IA generativa
 
-Se utilizó ChatGPT como apoyo para proponer StudyFlow, organizar requisitos y preparar una primera estructura de código y documentación. El equipo debe revisar, adaptar y probar cada aportación, y explicar las decisiones durante la defensa. Añadir ejemplos representativos de instrucciones y resultados, e indicar qué partes se modificaron o descartaron. La responsabilidad del código final corresponde al equipo.
+Se utilizó ChatGPT como apoyo para proponer StudyFlow, organizar requisitos y preparar una primera estructura de código y documentación. La autora debe revisar, adaptar y probar cada aportación, y explicar las decisiones durante la defensa. Añadir ejemplos representativos de instrucciones y resultados, e indicar qué partes se modificaron o descartaron. La responsabilidad del código final corresponde a la autora.
 
 ## 10. Conclusiones y trabajo futuro
 

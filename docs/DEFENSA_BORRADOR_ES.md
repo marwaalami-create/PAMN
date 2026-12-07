@@ -1,6 +1,6 @@
 # Guion de defensa — borrador
 
-El documento del curso reserva 16 minutos por equipo, incluidos preguntas. Como es una propuesta de defensa, ajustar el reparto según indicaciones del profesor y el número real de integrantes.
+El documento del curso reserva 16 minutos para la defensa, incluidas las preguntas. Como el trabajo está autorizado en modalidad individual, adaptar el ritmo y la demostración a una sola presentadora, siguiendo las indicaciones del profesor.
 
 ## Presentación y demostración — unos 12 minutos
 
@@ -9,11 +9,11 @@ El documento del curso reserva 16 minutos por equipo, incluidos preguntas. Como 
 3. **Interfaz y navegación (2 min):** mostrar Hoy, Actividades, Materias y Focus.
 4. **Arquitectura y datos (2 min):** Compose, ViewModel, almacenamiento local y operaciones de I/O.
 5. **Demo funcional (4 min):** crear materia, añadir tarea, marcarla completada, cerrar/abrir y mostrar persistencia; iniciar/pausar/resetear el timer.
-6. **Pruebas, desarrollo y conclusión (2 min):** mostrar las cinco pruebas unitarias correctas, la matriz de pruebas manuales, el repositorio y la versión final. Aclarar que el orden con varias fechas aún no se ha verificado visualmente.
+6. **Pruebas, desarrollo y conclusión (2 min):** mostrar las cinco pruebas unitarias correctas, la matriz de pruebas manuales, el repositorio y la versión final. Aclarar que el orden con varias fechas aún no se ha verificado visualmente y que el emulador presentó un bloqueo de Android System UI en una sesión posterior, por lo que algunas comprobaciones visuales quedan pendientes.
 
 ## Preguntas — 3 a 4 minutos
 
-Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de arquitectura, límites conocidos, aportaciones individuales y uso de IA. La estudiante debe poder explicar el código trabajado y el funcionamiento general.
+Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de arquitectura, límites conocidos, contribuciones propias y uso de IA. La estudiante debe poder explicar el código trabajado y el funcionamiento general.
 
 ## Preparación antes de presentar
 
