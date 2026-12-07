@@ -1,7 +1,8 @@
 # Memoria del trabajo final PAMN — borrador
 
 **Nombre de la aplicación:** StudyFlow
-**Número del grupo:** [completar]
+**Número del grupo:** [indicar el número asignado por la asignatura, si existe]
+**Tamaño del grupo:** 1 (modalidad individual confirmada por el docente)
 **Plataforma:** Android, Kotlin y Jetpack Compose
 **Repositorio:** https://github.com/marwaalami-create/PAMN
 
@@ -75,9 +76,9 @@ Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fa
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 
-La rama main contiene commits descriptivos para la configuración, implementación y documentación. El repositorio público PAMN está en https://github.com/marwaalami-create/PAMN. Aún hay que organizar issues e hitos y preparar la release final. El enunciado prevé equipos de dos o tres; confirmar con el docente que se acepta una entrega individual antes de cerrar este apartado.
+La rama main contiene commits descriptivos para la configuración, implementación y documentación. El repositorio público PAMN está en https://github.com/marwaalami-create/PAMN. Aún hay que organizar issues e hitos y preparar la release final. El enunciado prevé equipos de dos o tres; el docente ha confirmado la autorización para entregar individualmente.
 
-**Equipo y contribuciones:** [completar, sin incluir nombres en la portada]
+**Equipo y contribuciones:** trabajo realizado individualmente por una estudiante, con modalidad individual confirmada por el docente. El enunciado prevé normalmente grupos de dos o tres estudiantes. Añadir el nombre y la contribución en esta sección según las instrucciones de entrega, sin incluir nombres en la portada.
 **Planificación y cambios:** [completar]
 **Enlaces GitHub:** [completar]
 

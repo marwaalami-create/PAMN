@@ -4,7 +4,7 @@ La cartella è collegata al repository pubblico https://github.com/marwaalami-cr
 
 ## Milestone 1 — Analisi e design
 
-- [ ] Confermare con il docente la modalità individuale.
+- [x] Confermare con il docente la modalità individuale (autorizzazione confermata dall'autrice).
 - [ ] Confermare i requisiti e il perimetro MVP.
 - [ ] Preparare i wireframe delle schermate.
 

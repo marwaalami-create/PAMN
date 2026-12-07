@@ -13,7 +13,7 @@ El documento del curso reserva 16 minutos por equipo, incluidos preguntas. Como 
 
 ## Preguntas — 3 a 4 minutos
 
-Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de arquitectura, límites conocidos, aportaciones individuales y uso de IA. Cada integrante debe poder explicar el código trabajado y el funcionamiento general.
+Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de arquitectura, límites conocidos, aportaciones individuales y uso de IA. La estudiante debe poder explicar el código trabajado y el funcionamiento general.
 
 ## Preparación antes de presentar
 

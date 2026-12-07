@@ -39,7 +39,7 @@ UI in Jetpack Compose; stato e logica in un ViewModel; repository locale per i d
 - Usare `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md` per raccogliere prove reali dei requisiti funzionali e non funzionali.
 - Creare una release/tag collegata al commit finale.
 - Compilare e provare l'app su dispositivi o emulatori reali, registrando i risultati effettivi.
-- Chiarire con il docente se è ammessa la consegna individuale: l'enunciato parla di gruppi di due o tre.
+- Modalità individuale confermata dal docente; indicare nella memoria il numero del gruppo assegnato dal corso, se esiste. L'enunciato prevede normalmente gruppi di due o tre.
 
 ## Repository e APK
 
