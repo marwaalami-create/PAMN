@@ -5,7 +5,9 @@ plugins {
 
 android {
     namespace = "it.studyflow.app"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "it.studyflow.app"
         minSdk = 26

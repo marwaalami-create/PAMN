@@ -9,7 +9,7 @@ El documento del curso reserva 16 minutos por equipo, incluidos preguntas. Como 
 3. **Interfaz y navegación (2 min):** mostrar Hoy, Actividades, Materias y Focus.
 4. **Arquitectura y datos (2 min):** Compose, ViewModel, almacenamiento local y operaciones de I/O.
 5. **Demo funcional (4 min):** crear materia, añadir tarea, marcarla completada, cerrar/abrir y mostrar persistencia; iniciar/pausar/resetear el timer.
-6. **Pruebas, desarrollo y conclusión (2 min):** mostrar resultados reales, repo y versión final.
+6. **Pruebas, desarrollo y conclusión (2 min):** mostrar las cinco pruebas unitarias correctas, el repositorio y la versión final. Presentar resultados manuales solo después de ejecutar la app en un dispositivo o emulador.
 
 ## Preguntas — 3 a 4 minutos
 
@@ -17,7 +17,7 @@ Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de a
 
 ## Preparación antes de presentar
 
-- Ensayar una vez con un emulador o teléfono ya configurado.
+- Ensayar una vez con un emulador o teléfono ya configurado; el AVD instalado todavía no ha completado el arranque desde la línea de comandos.
 - Añadir datos de demo o practicar el recorrido desde una base vacía.
 - Confirmar que la etiqueta/release corresponde al commit entregado.
 - Llevar capturas o un APK de demostración si el entorno de presentación lo requiere.

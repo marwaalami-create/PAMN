@@ -1,11 +1,11 @@
 # Memoria del trabajo final PAMN — borrador
 
-**Nombre de la aplicación:** StudyFlow  
-**Número del grupo:** [completar]  
-**Plataforma:** Android, Kotlin y Jetpack Compose  
-**Repositorio:** [añadir enlace]  
+**Nombre de la aplicación:** StudyFlow
+**Número del grupo:** [completar]
+**Plataforma:** Android, Kotlin y Jetpack Compose
+**Repositorio:** https://github.com/marwaalami-create/PAMN
 
-> Borrador pendiente. Sustituir todos los campos entre corchetes y ajustar cada apartado a la implementación real. No afirmar pruebas, aportaciones ni resultados que no se hayan realizado.
+> Borrador pendiente. Sustituir los campos restantes entre corchetes. Las pruebas automáticas constan abajo; no presentar las pruebas manuales como realizadas.
 
 ## 1. Introducción y objetivos
 
@@ -38,7 +38,7 @@ La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y F
 
 La paleta personalizada combina azul índigo para la acción principal, verde azulado para acciones secundarias y fondos claros para conservar contraste y legibilidad.
 
-**Prototipos/capturas:** [insertar]  
+**Prototipos/capturas:** [insertar]
 **Cambios de diseño:** [describir según el desarrollo real]
 
 ## 4. Arquitectura de la aplicación
@@ -53,14 +53,14 @@ La aplicación guarda listas de materias y tareas en el almacenamiento privado d
 
 ## 6. Desarrollo e implementación
 
-El proyecto utiliza Kotlin, Android SDK, Jetpack Compose, Material 3, ViewModel y corrutinas. La serialización JSON se realiza en operaciones asíncronas sobre `Dispatchers.IO`. Completar con versiones definitivas de herramientas y dependencias una vez que Gradle se sincronice.
+El proyecto utiliza Kotlin, Android SDK, Jetpack Compose, Material 3, ViewModel y corrutinas. La serialización JSON se realiza en operaciones asíncronas sobre `Dispatchers.IO`. Entorno verificado el 7 de diciembre de 2026: Android Studio build AI-262.10968.63.2622.17032966, JDK 25.0.4.1, Gradle 9.5.0, AGP 9.3.1, API de compilación 37.1 y targetSdk 36.
 
-**Estructura del proyecto:** [actualizar con los paquetes finales]  
-**Decisiones técnicas y problemas resueltos:** [documentar]
+**Estructura del proyecto:** `MainActivity` y `StudyFlowViewModel` en `it.studyflow.app`; `LocalStudyStore` en `data`; modelos y validador en `model`; pantallas y tema en `ui`.
+**Decisiones técnicas y problemas resueltos:** AGP 9 integra Kotlin; se retiró el plugin Android Kotlin duplicado y se configuró el JVM target en `kotlin.compilerOptions`. Las dependencias requieren compile SDK 37.1; se mantiene targetSdk 36.
 
 ## 7. Pruebas y validación
 
-Se han preparado pruebas unitarias para validar títulos y fechas, además de casos manuales para alta, finalización, persistencia y temporizador. Completar la tabla solo después de ejecutarlos en Android Studio y registrar dispositivo/emulador, versión de Android y resultado observado.
+Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fallos y 0 errores (título vacío, título válido, fecha válida, fecha imposible y texto sobrante tras la fecha). assembleDebug también terminó correctamente. Los casos manuales de interfaz siguen pendientes: el AVD instalado quedó offline al arrancarlo desde la línea de comandos. No registrar esos casos como aprobados hasta abrir y probar la app en Android Studio.
 
 | ID | Caso | Resultado esperado | Resultado observado | Dispositivo/versión |
 |---|---|---|---|---|
@@ -75,10 +75,10 @@ Se han preparado pruebas unitarias para validar títulos y fechas, además de ca
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 
-Describir las fases y el reparto real del trabajo. Incluir enlaces a issues, hitos y pull requests representativos, y explicar la contribución individual. El enunciado prevé equipos de dos o tres; confirmar con el docente que se acepta una entrega individual antes de cerrar este apartado.
+La rama main contiene commits descriptivos para la configuración, implementación y documentación. El repositorio público PAMN está en https://github.com/marwaalami-create/PAMN. Aún hay que organizar issues e hitos y preparar la release final. El enunciado prevé equipos de dos o tres; confirmar con el docente que se acepta una entrega individual antes de cerrar este apartado.
 
-**Equipo y contribuciones:** [completar, sin incluir nombres en la portada]  
-**Planificación y cambios:** [completar]  
+**Equipo y contribuciones:** [completar, sin incluir nombres en la portada]
+**Planificación y cambios:** [completar]
 **Enlaces GitHub:** [completar]
 
 ## 9. Uso de herramientas de IA generativa

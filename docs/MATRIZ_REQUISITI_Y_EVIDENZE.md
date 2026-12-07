@@ -18,7 +18,7 @@ Usare questa matrice per preparare la difesa e completare la memoria. La presenz
 
 ## Prove automatiche preparate
 
-`StudyInputValidatorTest` contiene cinque casi: titolo vuoto, titolo valido, data valida, data impossibile e testo aggiuntivo dopo la data. **Non sono ancora stati eseguiti.** Registrare l'esito reale di `testDebugUnitTest` dopo l'installazione dell'ambiente.
+`StudyInputValidatorTest` contiene cinque casi: titolo vuoto, titolo valido, data valida, data impossibile e testo aggiuntivo dopo la data. Il 7 dicembre 2026 `testDebugUnitTest` è terminato con 5 test superati e 0 errori. `assembleDebug` è terminato correttamente e ha generato `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Informazioni da annotare durante le prove
 
@@ -26,3 +26,7 @@ Usare questa matrice per preparare la difesa e completare la memoria. La presenz
 - Modello del telefono oppure nome e immagine dell'emulatore.
 - Versione Android/API.
 - Data, esito di ciascun caso, problemi riscontrati e correzioni.
+
+## Stato della prova manuale
+
+L'AVD `Medium_Phone_API_37.0` è installato, ma all'avvio da riga di comando ADB lo ha segnalato come `offline`; per questo non si dichiarano ancora risultati dell'interfaccia. Aprire il progetto in Android Studio, avviare l'AVD da Device Manager e completare le prove RF1-RF7 prima di chiudere la memoria.

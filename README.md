@@ -4,13 +4,13 @@ App Android nativa per organizzare materie, attività e sessioni di studio. Il p
 
 ## Stato del progetto
 
-Android Studio e il suo JDK risultano installati. Il 7 dicembre 2026 `.\gradlew.bat tasks --all` è terminato con successo dopo l'adeguamento alla versione di AGP usata dal progetto. La cartella Android SDK è presente, ma non contiene ancora piattaforme, build-tools o platform-tools; test, APK ed esecuzione dell'app sono ancora da verificare. Non consegnare finché non sono state completate le prove e documentati i risultati reali.
+Android Studio e Android SDK sono installati. Il 7 dicembre 2026 testDebugUnitTest è passato (5 test, 0 errori) e assembleDebug ha creato l'APK. La configurazione usa AGP 9.3.1 e compile SDK 37.1; targetSdk resta 36. La prova manuale dell'interfaccia resta da fare: l'emulatore disponibile è rimasto offline all'avvio da riga di comando.
 
 ## Avvio
 
-Segui `docs/AVVIO_ANDROID_STUDIO_IT.md` per completare la configurazione dell'SDK, aprire la cartella giusta, avviare l'app e lanciare le verifiche.
+Segui `docs/AVVIO_ANDROID_STUDIO_IT.md` per aprire il progetto, avviare un emulatore, provare l'app e completare le verifiche manuali.
 
-Da PowerShell, dopo aver completato l'installazione dell'Android SDK:
+Da PowerShell, con JDK e Android SDK installati:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest
@@ -41,3 +41,8 @@ UI in Jetpack Compose; stato e logica in un ViewModel; repository locale per i d
 - Compilare e provare l'app su dispositivi o emulatori reali, registrando i risultati effettivi.
 - Chiarire con il docente se è ammessa la consegna individuale: l'enunciato parla di gruppi di due o tre.
 
+## Repository e APK
+
+- Repository: <https://github.com/marwaalami-create/PAMN>
+- URL separato per la consegna: GitHub_URL.txt
+- APK debug locale: app/build/outputs/apk/debug/app-debug.apk (non sostituisce le prove manuali).

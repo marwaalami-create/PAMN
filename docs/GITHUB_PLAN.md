@@ -1,6 +1,6 @@
 # Piano GitHub da completare
 
-Questa cartella non è ancora collegata a un repository remoto. Le attività seguenti sono bozze da creare come issue nel repository GitHub una volta scelto il proprietario e l'accesso del docente.
+La cartella è collegata al repository pubblico https://github.com/marwaalami-create/PAMN. La cronologia dei commit è stata pubblicata; issue e milestone devono ancora essere create su GitHub.
 
 ## Milestone 1 — Analisi e design
 
@@ -10,18 +10,20 @@ Questa cartella non è ancora collegata a un repository remoto. Le attività seg
 
 ## Milestone 2 — MVP Android
 
-- [ ] Configurare il progetto Kotlin e Compose.
-- [ ] Implementare materie e attività.
-- [ ] Salvare e ricaricare dati locali.
-- [ ] Implementare timer e navigazione.
+- [x] Configurare il progetto Kotlin e Compose.
+- [x] Implementare materie e attività.
+- [x] Salvare e ricaricare dati locali.
+- [x] Implementare timer e navigazione.
 
 ## Milestone 3 — Verifica e consegna
 
-- [ ] Sincronizzare e compilare con Android Studio.
-- [ ] Eseguire i test automatici e i casi manuali.
-- [ ] Aggiornare README, memoria e guion con i risultati reali.
+- [x] Sincronizzare il progetto e compilare l'APK debug con Gradle.
+- [x] Eseguire i test automatici (5/5 superati).
+- [ ] Completare le prove manuali nell'emulatore o su un telefono.
+- [x] Aggiornare README e bozza memoria con i risultati automatici.
+- [ ] Aggiornare memoria e guion dopo le prove manuali.
 - [ ] Preparare demo, tag/release e file `.txt` con il link al repo.
-- [ ] Verificare che il docente possa aprire il repository privato; aggiungerlo come collaboratore se richiesto.
+- [x] Verificare che il repository pubblico sia accessibile senza login.
 
 ## Evidenze da mantenere
 
