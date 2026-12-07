@@ -1,0 +1,24 @@
+# Guion de defensa — borrador
+
+El documento del curso reserva 16 minutos por equipo, incluidos preguntas. Como es una propuesta de defensa, ajustar el reparto según indicaciones del profesor y el número real de integrantes.
+
+## Presentación y demostración — unos 12 minutos
+
+1. **Finalidad y usuarios (1 min):** qué problema resuelve StudyFlow y para quién.
+2. **Requisitos y alcance (1 min):** funciones incluidas y decisiones de no incorporar cuenta o servidor.
+3. **Interfaz y navegación (2 min):** mostrar Hoy, Actividades, Materias y Focus.
+4. **Arquitectura y datos (2 min):** Compose, ViewModel, almacenamiento local y operaciones de I/O.
+5. **Demo funcional (4 min):** crear materia, añadir tarea, marcarla completada, cerrar/abrir y mostrar persistencia; iniciar/pausar/resetear el timer.
+6. **Pruebas, desarrollo y conclusión (2 min):** mostrar resultados reales, repo y versión final.
+
+## Preguntas — 3 a 4 minutos
+
+Prepararse para explicar validaciones, persistencia, corrutinas, decisiones de arquitectura, límites conocidos, aportaciones individuales y uso de IA. Cada integrante debe poder explicar el código trabajado y el funcionamiento general.
+
+## Preparación antes de presentar
+
+- Ensayar una vez con un emulador o teléfono ya configurado.
+- Añadir datos de demo o practicar el recorrido desde una base vacía.
+- Confirmar que la etiqueta/release corresponde al commit entregado.
+- Llevar capturas o un APK de demostración si el entorno de presentación lo requiere.
+- No presentar los resultados de prueba como hechos hasta ejecutarlos.
