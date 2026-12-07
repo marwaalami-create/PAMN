@@ -21,6 +21,7 @@ Questa cartella non è ancora collegata a un repository remoto. Le attività seg
 - [ ] Eseguire i test automatici e i casi manuali.
 - [ ] Aggiornare README, memoria e guion con i risultati reali.
 - [ ] Preparare demo, tag/release e file `.txt` con il link al repo.
+- [ ] Verificare che il docente possa aprire il repository privato; aggiungerlo come collaboratore se richiesto.
 
 ## Evidenze da mantenere
 
