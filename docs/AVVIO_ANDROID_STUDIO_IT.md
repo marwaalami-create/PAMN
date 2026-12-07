@@ -2,7 +2,7 @@
 
 ## 1. Installa Android Studio
 
-Scaricalo dal sito ufficiale Android Developers e segui l'installazione standard. Nel Setup Wizard lascia selezionati Android SDK e Android Virtual Device; installa l'SDK API 36 se non è già incluso.
+Scaricalo dalla [pagina ufficiale di Android Studio](https://developer.android.com/studio) e segui l'installazione standard. Nel Setup Wizard lascia selezionati Android SDK e Android Virtual Device; installa l'SDK API 36 se non è già incluso.
 
 ## 2. Apri il progetto
 
