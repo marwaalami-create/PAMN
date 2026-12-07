@@ -1,0 +1,9 @@
+Buenas tardes:
+
+Quería consultar si se permite realizar individualmente el Trabajo Final de PAMN. El enunciado indica equipos de dos o tres estudiantes y, por el momento, trabajaría solo.
+
+También confirmo que realizaría la aplicación nativa para Android con Kotlin, ya que no dispongo de un Mac para compilar una aplicación iOS.
+
+¿Podría confirmarme si se acepta esta modalidad individual?
+
+Muchas gracias.
