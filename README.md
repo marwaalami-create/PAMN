@@ -8,9 +8,7 @@ Questo è un prototipo iniziale da completare e provare in Android Studio. Al mo
 
 ## Avvio
 
-1. Installa Android Studio dal sito ufficiale Android Developers e completa il Setup Wizard, includendo Android SDK e almeno un emulatore.
-2. Apri questa cartella in Android Studio e attendi la sincronizzazione Gradle; il wrapper è incluso e scaricherà Gradle 9.5.0 al primo avvio.
-3. Premi Run ▶ per avviare l'app su un emulatore o su un telefono Android con debug USB.
+Segui `docs/AVVIO_ANDROID_STUDIO_IT.md` per installare gli strumenti, aprire la cartella giusta, avviare l'app e lanciare le verifiche.
 
 Da PowerShell, una volta installato JDK/Android SDK:
 
