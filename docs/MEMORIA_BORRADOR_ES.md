@@ -36,6 +36,8 @@ El alcance inicial incluye creación de materias y tareas, consulta de tareas pe
 
 La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y Focus. Adjuntar capturas reales de la versión final. Explicar los cambios entre los prototipos iniciales y la interfaz implementada, y comentar legibilidad y accesibilidad básica.
 
+La paleta personalizada combina azul índigo para la acción principal, verde azulado para acciones secundarias y fondos claros para conservar contraste y legibilidad.
+
 **Prototipos/capturas:** [insertar]  
 **Cambios de diseño:** [describir según el desarrollo real]
 

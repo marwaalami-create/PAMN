@@ -4,14 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.material3.MaterialTheme
 import it.studyflow.app.ui.StudyFlowApp
+import it.studyflow.app.ui.StudyFlowTheme
 
 class MainActivity : ComponentActivity() {
     private val viewModel by viewModels<StudyFlowViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MaterialTheme { StudyFlowApp(viewModel) } }
+        setContent { StudyFlowTheme { StudyFlowApp(viewModel) } }
     }
 }
