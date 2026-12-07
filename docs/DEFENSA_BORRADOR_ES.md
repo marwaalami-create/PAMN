@@ -7,9 +7,9 @@ El documento del curso reserva 16 minutos para la defensa, incluidas las pregunt
 1. **Finalidad y usuarios (1 min):** qué problema resuelve StudyFlow y para quién.
 2. **Requisitos y alcance (1 min):** funciones incluidas y decisiones de no incorporar cuenta o servidor.
 3. **Interfaz y navegación (2 min):** mostrar Hoy, Actividades, Materias y Focus.
-4. **Arquitectura y datos (2 min):** Compose, ViewModel, almacenamiento local y operaciones de I/O.
-5. **Demo funcional (4 min):** crear materia, añadir tarea, marcarla completada, cerrar/abrir y mostrar persistencia; iniciar/pausar/resetear el timer.
-6. **Pruebas, desarrollo y conclusión (2 min):** mostrar las cinco pruebas unitarias correctas, la matriz de pruebas manuales, el repositorio y la versión final. Aclarar que el orden con varias fechas aún no se ha verificado visualmente y que el emulador presentó un bloqueo de Android System UI en una sesión posterior, por lo que algunas comprobaciones visuales quedan pendientes.
+4. **Arquitectura y datos (2 min):** Compose, ViewModel, almacenamiento local y operaciones de I/O. La interfaz está en español y no requiere conexión.
+5. **Demo funcional (4 min):** mostrar que las actividades quedan ordenadas por fecha, crear una actividad con fecha inválida para enseñar la validación, marcar una tarea completada, cerrar/abrir y mostrar persistencia; iniciar/pausar/resetear el temporizador.
+6. **Pruebas, desarrollo y conclusión (2 min):** mostrar las cinco pruebas unitarias correctas, la matriz de pruebas manuales, el repositorio y la versión final. Mostrar las capturas del orden cronológico y del rechazo de `2026-02-31` en español. Explicar que el emulador tuvo un aviso de bloqueo de Android System UI, pero se reinició y se completaron esas pruebas. Queda por conseguir una captura correcta del estado completado y del filtro correspondiente.
 
 ## Preguntas — 3 a 4 minutos
 

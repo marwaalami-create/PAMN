@@ -34,7 +34,7 @@ El alcance inicial incluye creación de materias y tareas, consulta de tareas pe
 
 ## 3. Diseño de interfaz y experiencia de usuario
 
-La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y Focus. Las capturas reales de los flujos probados están en `docs/evidence/`. Completar la comparación con los prototipos iniciales y comentar legibilidad y accesibilidad básica.
+La navegación principal ofrece cuatro secciones: Hoy, Actividades, Materias y Enfoque. La interfaz visible y los mensajes están en español; las fechas se muestran con el formato local español. Las capturas reales están en `docs/evidence/`, incluidas la pantalla inicial, el formulario y la lista ordenada. Completar la comparación con los prototipos iniciales y comentar legibilidad y accesibilidad básica.
 
 La paleta personalizada combina azul índigo para la acción principal, verde azulado para acciones secundarias y fondos claros para conservar contraste y legibilidad.
 
@@ -67,15 +67,15 @@ Las pruebas unitarias se ejecutaron el 7 de diciembre de 2026: 5 correctas, 0 fa
 | T1 | Crear materia válida | Aparece en la lista | Superado; aparece “matematica” | Emulador API 37; `evidence/materia-creata.png` |
 | T2 | Crear tarea con título y fecha | Aparece en la lista | Superado; guardada para el 7 de diciembre | Emulador API 37; `evidence/attivita-senza-materia.png` |
 | T3 | Guardar tarea sin título | Se muestra validación | Superado; aparece “Inserisci un titolo.” | Emulador API 37; `evidence/titolo-vuoto-rifiutato.png` |
-| T4 | Introducir fecha inexistente | Se rechaza la fecha | Superado por prueba unitaria; prueba manual pendiente | `StudyInputValidatorTest`; caso de fecha imposible |
+| T4 | Introducir fecha inexistente | Se rechaza la fecha | Superado en español: `2026-02-31` fue rechazado con un mensaje en español | Emulador API 37; `evidence/fecha-imposible-rechazada-espanol.png` |
 | T5 | Completar y reabrir tarea | Cambia entre listas | Ambas transiciones se observaron durante la prueba. Falta capturar la tarea mientras está completada: la captura actual del filtro aparece vacía porque se tomó después de reabrirla. | Emulador API 37; `evidence/attivita-riaperta.png`, `evidence/filtro-completate-vuoto.png` |
 | T6 | Cerrar y volver a abrir la app | Los datos siguen guardados | Superado tras force-stop y reapertura | Emulador API 37; `evidence/attivita-persistita.png`, `evidence/materie-persistite.png` |
 | T7 | Iniciar, pausar y reiniciar timer | El contador responde | Superado; 25:00 → 24:58 → pausa → reset a 25:00 | Emulador API 37; `evidence/focus-in-pausa.png`, `evidence/focus-reset.png` |
 | T8 | Crear tarea seleccionando “Sin materia” | Se guarda sin asignatura aunque existan materias | Superado; tarea guardada con “Senza materia” | Emulador API 37; `evidence/attivita-senza-materia.png` |
 
-La ordenación de varias tareas con fechas distintas queda pendiente de verificación visual.
+La ordenación se verificó visualmente en la compilación española: las fechas 7, 8, 9 y 10 de diciembre aparecen en orden cronológico aunque se añadieron fuera de orden. La compilación española rechazó también la fecha imposible `2026-02-31` y mostró el error en español. Las capturas están en `docs/evidence/actividades-ordenadas-espanol.png` y `docs/evidence/fecha-imposible-rechazada-espanol.png`.
 
-En una sesión posterior, el emulador mostró un bloqueo de Android System UI al intentar interactuar. Este problema del entorno impidió continuar algunas pruebas visuales; no se atribuye a StudyFlow. Repetirlas en un emulador estable antes de entregar.
+En una sesión posterior, el emulador mostró un aviso de bloqueo de Android System UI. Tras reiniciarlo, se pudieron completar las verificaciones de orden y validación en español. Es un problema del entorno de emulación y no se atribuye a StudyFlow. Antes de entregar, volver a capturar el estado de una tarea completada y su filtro, que actualmente carecen de evidencia visual adecuada.
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 

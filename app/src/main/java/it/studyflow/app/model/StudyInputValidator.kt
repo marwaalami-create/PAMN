@@ -5,7 +5,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 object StudyInputValidator {
-    fun validateTitle(title: String): String? = if (title.isBlank()) "Inserisci un titolo." else null
+    fun validateTitle(title: String): String? = if (title.isBlank()) "Escribe un título." else null
 
     fun parseDueDate(value: String): Long? {
         val format = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }

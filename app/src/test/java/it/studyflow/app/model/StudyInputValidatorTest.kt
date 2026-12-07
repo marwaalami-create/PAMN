@@ -7,7 +7,7 @@ import org.junit.Test
 
 class StudyInputValidatorTest {
     @Test fun blankTitleIsRejected() {
-        assertEquals("Inserisci un titolo.", StudyInputValidator.validateTitle("  "))
+        assertEquals("Escribe un título.", StudyInputValidator.validateTitle("  "))
     }
 
     @Test fun nonBlankTitleIsAccepted() {
