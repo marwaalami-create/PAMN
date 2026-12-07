@@ -1,8 +1,8 @@
 # Avvio di StudyFlow su Windows
 
-## 1. Installa Android Studio
+## 1. Completa la configurazione dell'SDK
 
-Scaricalo dalla [pagina ufficiale di Android Studio](https://developer.android.com/studio) e segui l'installazione standard. Nel Setup Wizard lascia selezionati Android SDK e Android Virtual Device; installa l'SDK API 36 se non è già incluso.
+Android Studio è già installato su questo PC. Completa il **Setup Wizard** e lascia selezionati Android SDK e Android Virtual Device. Verifica che siano installati **Android SDK Platform 36**, **Android SDK Build-Tools** e **Android SDK Platform-Tools**. Se serve installare Android Studio su un altro computer, usa la [pagina ufficiale](https://developer.android.com/studio).
 
 ## 2. Apri il progetto
 

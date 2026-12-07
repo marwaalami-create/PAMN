@@ -17,6 +17,7 @@ Verificar las versiones reales que Gradle resuelva y las instaladas en Android S
 ## Fuentes
 
 - Android Developers, [configuración de Jetpack Compose](https://developer.android.com/develop/ui/compose/setup).
+- Android Developers, [migración a Kotlin integrado en AGP 9](https://developer.android.com/build/migrate-to-built-in-kotlin); se elimina il plugin `org.jetbrains.kotlin.android`, il target JVM si configura con `kotlin.compilerOptions`.
 - Android Developers, [versiones y compatibilidad del Android Gradle Plugin](https://developer.android.com/build/releases/about-agp).
 - Kotlin, [notas de versiones](https://kotlinlang.org/docs/releases.html).
 - Android Developers, [Compose BOM](https://developer.android.com/develop/ui/compose/bom).
