@@ -33,6 +33,8 @@ UI in Jetpack Compose; stato e logica in un ViewModel; repository locale per i d
 
 ## Consegna PAMN da completare
 
+- La bozza impaginata della memoria è in `docs/StudyFlow_memoria_borrador.pdf`; usarla come struttura e sostituire i segnaposto dopo compilazione e prove.
+- Il guion della difesa è in `docs/DEFENSA_BORRADOR_ES.md`.
 - Inserire il link del repository GitHub in un file `.txt` separato.
 - Preparare la memoria PDF con i dieci punti dell'enunciato.
 - Registrare issue, milestone, commit e revisioni durante lo sviluppo.
