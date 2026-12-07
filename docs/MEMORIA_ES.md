@@ -1,13 +1,13 @@
-# Memoria del trabajo final PAMN — borrador para revisión
+# Memoria del trabajo final PAMN
 
-**Nombre de la aplicación:** StudyFlow
-**Modalidad:** individual, autorizada por la docente
-**Grupo:** P27 — trabajo individual autorizado por la docente
-**Plataforma:** Android, Kotlin y Jetpack Compose
-**Repositorio:** https://github.com/marwaalami-create/PAMN
-**Fecha de las pruebas registradas:** 7 de diciembre de 2026
+- **Nombre de la aplicación:** StudyFlow
+- **Modalidad:** individual, autorizada por la docente
+- **Grupo:** P27 — trabajo individual autorizado por la docente
+- **Plataforma:** Android, Kotlin y Jetpack Compose
+- **Repositorio:** https://github.com/marwaalami-create/PAMN
+- **Fecha de las pruebas registradas:** 7 de diciembre de 2026
 
-> Borrador. El enunciado contiene dos instrucciones contradictorias sobre incluir el enlace al repositorio también en la memoria; se conserva además en `GitHub_URL.txt`. Confirmar con la docente ese punto antes de entregar. La estudiante pertenece al grupo P27 y cuenta con autorización para realizar el trabajo individualmente.
+> Grupo P27 — trabajo individual autorizado por la docente. Por decisión de la autora, el enlace al repositorio aparece en esta memoria y en `GitHub_URL.txt`.
 
 ## 1. Introducción y objetivos
 
@@ -83,7 +83,7 @@ La matriz completa, las evidencias automáticas y las limitaciones de prueba se 
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 
-El trabajo se organizó en análisis, MVP, validación y preparación de entrega. La docente autorizó el desarrollo individual. La cronología Git conserva commits progresivos de configuración, implementación y documentación; al ser un proyecto individual no se utilizaron pull requests. El seguimiento se formalizó el 7 de diciembre de 2026, al cierre del MVP, sin retrofechar issues: [issue #1 — análisis y MVP](https://github.com/marwaalami-create/PAMN/issues/1) y [issue #2 — pruebas y UI española](https://github.com/marwaalami-create/PAMN/issues/2) están cerradas; [issue #3 — entrega final](https://github.com/marwaalami-create/PAMN/issues/3) sigue abierta. Las milestones son [M1](https://github.com/marwaalami-create/PAMN/milestone/1), [M2](https://github.com/marwaalami-create/PAMN/milestone/2) y [M3](https://github.com/marwaalami-create/PAMN/milestone/3). La release final sigue pendiente del cierre de la memoria.
+El trabajo se organizó en análisis, MVP, validación y preparación de entrega. La docente autorizó el desarrollo individual. La cronología Git conserva commits progresivos de configuración, implementación y documentación; al ser un proyecto individual no se utilizaron pull requests. El seguimiento se formalizó el 7 de diciembre de 2026, al cierre del MVP, sin retrofechar issues: [issue #1 — análisis y MVP](https://github.com/marwaalami-create/PAMN/issues/1) y [issue #2 — pruebas y UI española](https://github.com/marwaalami-create/PAMN/issues/2) están cerradas; [issue #3 — entrega final](https://github.com/marwaalami-create/PAMN/issues/3) registra la preparación de la versión final. Las milestones son [M1](https://github.com/marwaalami-create/PAMN/milestone/1), [M2](https://github.com/marwaalami-create/PAMN/milestone/2) y [M3](https://github.com/marwaalami-create/PAMN/milestone/3). La versión entregada se identifica mediante la etiqueta y release `v1.0.0`, asociadas al commit definitivo.
 
 La autora definió la idea StudyFlow, eligió Android/Kotlin debido a que trabaja en Windows sin Mac, y pidió que la interfaz final estuviera en español. ChatGPT asistió en la estructura inicial, cambios de código, traducción, pruebas, documentación y preparación de la defensa. La contribución y comprensión personal del código se deben revisar y describir con precisión antes de presentar.
 
@@ -91,13 +91,15 @@ La autora definió la idea StudyFlow, eligió Android/Kotlin debido a que trabaj
 
 Se utilizó ChatGPT/Codex para explicar el enunciado, proponer y estructurar StudyFlow, preparar componentes Kotlin/Compose y la persistencia, revisar mensajes de validación, traducir la interfaz al español, formular casos de prueba y redactar documentación y guion de defensa.
 
-Ejemplos representativos de instrucciones: «spiegami in italiano che devo fare», «aiutami a fare tutto», «StudyFlow», «Passiamo ad Android / Kotlin» y «ma l'app può essere messa in spagnolo?». Los resultados incluyeron el esqueleto funcional, la traducción, los cinco unit tests y los borradores. La decisión de cambiar de iOS a Android respondió a la disponibilidad de Windows; la UI en español se verificó en el emulador. El código y los documentos son responsabilidad de la estudiante: debe leerlos, adaptarlos y explicar decisiones y resultados en la defensa; no se deben presentar como autoría personal cambios que no comprenda.
+Ejemplos representativos de instrucciones: «spiegami in italiano che devo fare», «aiutami a fare tutto», «StudyFlow», «Passiamo ad Android / Kotlin» y «ma l'app può essere messa in spagnolo?». Los resultados incluyeron el esqueleto funcional, la traducción, los cinco unit tests y la documentación del proyecto. La decisión de cambiar de iOS a Android respondió a la disponibilidad de Windows; la UI en español se verificó en el emulador. El código y los documentos son responsabilidad de la estudiante: debe leerlos, adaptarlos y explicar decisiones y resultados en la defensa; no se deben presentar como autoría personal cambios que no comprenda.
 
 ## 10. Conclusiones y trabajo futuro
 
 La versión actual cubre el recorrido principal propuesto: organizar materias y actividades, ordenar por fecha, filtrar el progreso, conservar datos localmente y usar un temporizador. La compilación, cinco unit tests y las pruebas manuales descritas ofrecen evidencia del funcionamiento en un emulador API 37. El alcance se mantuvo pequeño y disponible sin red.
 
-Las limitaciones actuales son el timer fijo y no persistente, los textos en una única lengua y el almacenamiento SharedPreferences pese a la recomendación de DataStore. Como trabajo futuro se proponen un selector de idioma mediante recursos Android, DataStore, notificaciones de vencimiento, pruebas de UI, accesibilidad y validación en más tamaños de pantalla. La estudiante debe añadir una reflexión personal sobre los aprendizajes y dificultades experimentadas antes de entregar.
+Las limitaciones actuales son el timer fijo y no persistente, los textos en una única lengua y el almacenamiento SharedPreferences pese a la recomendación de DataStore. Como trabajo futuro se proponen un selector de idioma mediante recursos Android, DataStore, notificaciones de vencimiento, pruebas de UI, accesibilidad y validación en más tamaños de pantalla.
+
+**Reflexión personal.** El apoyo de las herramientas de IA fue indispensable para desarrollar StudyFlow, especialmente durante la escritura y revisión del código. Me permitió avanzar desde una idea inicial hasta una aplicación funcional y resolver dudas mientras configuraba el entorno Android. También aprendí que las propuestas de la IA deben comprobarse en la aplicación y que es importante comprender el código que se presenta, porque la responsabilidad del resultado final sigue siendo mía.
 
 ## Fuentes
 

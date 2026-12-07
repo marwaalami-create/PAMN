@@ -6,13 +6,13 @@ Repositorio público para el acceso de la docente: https://github.com/marwaalami
 
 - [M1 — Análisis y MVP StudyFlow](https://github.com/marwaalami-create/PAMN/milestone/1) — cerrada.
 - [M2 — Validación y UI en español](https://github.com/marwaalami-create/PAMN/milestone/2) — cerrada.
-- [M3 — Entrega final PAMN](https://github.com/marwaalami-create/PAMN/milestone/3) — abierta.
+- [M3 — Entrega final PAMN](https://github.com/marwaalami-create/PAMN/milestone/3) — organiza el cierre del proyecto.
 
 ## Issues
 
 - [#1 Definir alcance y completar el MVP StudyFlow](https://github.com/marwaalami-create/PAMN/issues/1) — cerrada; vinculada con M1.
 - [#2 Validar flujos manuales y la interfaz española](https://github.com/marwaalami-create/PAMN/issues/2) — cerrada; vinculada con M2.
-- [#3 Completar y publicar la entrega PAMN](https://github.com/marwaalami-create/PAMN/issues/3) — abierta; vinculada con M3. Reúne aclaración del enlace, revisión personal, demo y release.
+- [#3 Completar y publicar la entrega PAMN](https://github.com/marwaalami-create/PAMN/issues/3) — vinculada con M3; registra la preparación de la versión final.
 
 ## Estado y contribuciones
 
@@ -20,6 +20,6 @@ Repositorio público para el acceso de la docente: https://github.com/marwaalami
 - Cinco pruebas unitarias, compilación y pruebas manuales descritas en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
 - No se usaron pull requests porque no había equipo.
 - `GitHub_URL.txt` contiene el enlace separado para el aula virtual.
-- La etiqueta/release final se creará después de cerrar la memoria y asociará el APK/commit definitivos.
+- La etiqueta/release `v1.0.0` identifica el APK y el commit definitivos.
 
-El enunciado contradice en dos líneas si la URL debe aparecer en la memoria además del archivo TXT. Se ha incluido en ambos borradores hasta que la docente confirme la interpretación.
+Por decisión de la autora, la URL del repositorio figura tanto en la memoria como en `GitHub_URL.txt`, para cubrir ambas indicaciones del enunciado.

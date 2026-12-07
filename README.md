@@ -69,11 +69,11 @@ El APK de demostración se genera en `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Proyecto PAMN
 
-Seguimiento: [M1 — MVP](https://github.com/marwaalami-create/PAMN/milestone/1), [M2 — validación](https://github.com/marwaalami-create/PAMN/milestone/2), [M3 — entrega](https://github.com/marwaalami-create/PAMN/milestone/3); [issues #1–#3](https://github.com/marwaalami-create/PAMN/issues). La release final se prepara al cerrar la issue #3.
+Seguimiento: [M1 — MVP](https://github.com/marwaalami-create/PAMN/milestone/1), [M2 — validación](https://github.com/marwaalami-create/PAMN/milestone/2), [M3 — entrega](https://github.com/marwaalami-create/PAMN/milestone/3); [issues #1–#3](https://github.com/marwaalami-create/PAMN/issues). La versión final se identifica con la [release v1.0.0](https://github.com/marwaalami-create/PAMN/releases/tag/v1.0.0), asociada al commit y al APK entregados.
 
-- [Memoria en PDF (borrador)](docs/StudyFlow_memoria_borrador.pdf)
-- [Presentación para la defensa (borrador)](docs/StudyFlow_defensa_borrador.pptx)
-- [Guion de defensa](docs/DEFENSA_BORRADOR_ES.md)
+- [Memoria del proyecto](docs/StudyFlow_memoria.pdf)
+- [Presentación para la defensa](docs/StudyFlow_defensa.pptx)
+- [Guion de defensa](docs/DEFENSA_ES.md)
 - [Plan del proyecto](PROJECT_PLAN.md)
 - [Plan de GitHub](docs/GITHUB_PLAN.md)
 

@@ -48,8 +48,8 @@ Decisioni di perimetro: il colore delle materie e la durata personalizzata dell'
 2. Implementazione dell'MVP Android/Kotlin e persistenza.
 3. Prove manuali e automatiche nell'emulatore.
 4. Traduzione della UI in spagnolo su richiesta dell'autrice.
-5. Memoria, difesa, revisione finale e release in corso (issue #3).
+5. Memoria, difesa, revisione finale e release v1.0.0 completate (issue #3).
 
-Le milestone e le issue GitHub sono state formalizzate alla chiusura del MVP il 7 dicembre 2026, senza retrodatazione: milestone 1 e 2 chiuse; milestone 3 aperta. Il numero di gruppo è P27, con autorizzazione della docente per il lavoro individuale.
+Le milestone e le issue GitHub sono state formalizzate alla chiusura del MVP il 7 dicembre 2026, senza retrodatazione; M1, M2 e M3 organizzano l’analisi, la validazione e la consegna. Il numero di gruppo è P27, con autorizzazione della docente per il lavoro individuale.
 
-Le fasi 1-4 hanno evidenze nel repository e nella cronologia Git. Issue #1 e #2 e milestone 1 e 2 sono chiuse; issue #3 e milestone 3 tracciano la consegna. Non si sono usati branch o pull request perché il lavoro è individuale. Le date del registro di prova corrispondono al 7 dicembre 2026.
+Le fasi 1-4 hanno evidenze nel repository e nella cronologia Git. Le issue #1-#3 e le milestone M1-M3 documentano il percorso fino alla consegna finale. Non si sono usati branch o pull request perché il lavoro è individuale. Le date del registro di prova corrispondono al 7 dicembre 2026.
