@@ -21,7 +21,7 @@ La aplicación no requiere cuentas, servidor ni permisos de red. La selección d
 
 | Hoy | Actividades pendientes y completadas | Materias | Enfoque |
 |---|---|---|---|
-| ![Inicio en español](docs/evidence/inicio-espanol.png) | ![Filtro de actividades completadas en español](docs/evidence/actividades-completadas-espanol.png) | ![Materias en español](docs/evidence/materias-espanol.png) | ![Temporizador en español](docs/evidence/enfoque-espanol.png) |
+| ![Inicio en español](docs/evidence/inicio-demo-espanol.png) | ![Filtro de actividades completadas en español](docs/evidence/completadas-demo-espanol.png) | ![Materias en español](docs/evidence/materias-demo-espanol.png) | ![Temporizador en español](docs/evidence/enfoque-demo-espanol.png) |
 
 Más pruebas: [actividades ordenadas](docs/evidence/actividades-ordenadas-espanol.png), [fecha imposible rechazada](docs/evidence/fecha-imposible-rechazada-espanol.png), [timer pausado](docs/evidence/enfoque-pausado-espanol.png) y [timer reiniciado](docs/evidence/enfoque-reinicio-espanol.png).
 
@@ -64,13 +64,13 @@ En PowerShell, desde la raíz del proyecto:
 .\gradlew.bat assembleDebug
 ```
 
-Las pruebas unitarias comprueban cinco casos del validador. El resultado registrado y las pruebas manuales están en [`docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`](docs/MATRIZ_REQUISITI_Y_EVIDENZE.md). La guía detallada de Android Studio está en [`docs/AVVIO_ANDROID_STUDIO_IT.md`](docs/AVVIO_ANDROID_STUDIO_IT.md).
+La suite actual incluye doce pruebas unitarias del validador y del reducer. El resultado registrado y las pruebas manuales están en [`docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`](docs/MATRIZ_REQUISITI_Y_EVIDENZE.md). La guía detallada de Android Studio está en [`docs/AVVIO_ANDROID_STUDIO_IT.md`](docs/AVVIO_ANDROID_STUDIO_IT.md).
 
 El APK de demostración se genera en `app/build/outputs/apk/debug/app-debug.apk`. No es una publicación de Google Play.
 
 ## Proyecto PAMN
 
-Seguimiento: [M1 — MVP](https://github.com/marwaalami-create/PAMN/milestone/1), [M2 — validación](https://github.com/marwaalami-create/PAMN/milestone/2), [M3 — entrega](https://github.com/marwaalami-create/PAMN/milestone/3); [issues #1–#3](https://github.com/marwaalami-create/PAMN/issues). La versión final se identifica con la [release v1.0.0](https://github.com/marwaalami-create/PAMN/releases/tag/v1.0.0), asociada al commit y al APK entregados.
+Seguimiento: [M1 — MVP](https://github.com/marwaalami-create/PAMN/milestone/1), [M2 — validación](https://github.com/marwaalami-create/PAMN/milestone/2), [M3 — entrega](https://github.com/marwaalami-create/PAMN/milestone/3); [issues #1–#3](https://github.com/marwaalami-create/PAMN/issues). La versión final se identifica con la [release v1.1.0](https://github.com/marwaalami-create/PAMN/releases/tag/v1.1.0), con CRUD completo y doce pruebas unitarias; la [release v1.0.0](https://github.com/marwaalami-create/PAMN/releases/tag/v1.0.0) conserva el MVP inicial.
 
 - [Memoria del proyecto](docs/StudyFlow_memoria.pdf)
 - [Presentación para la defensa](docs/StudyFlow_defensa.pptx)

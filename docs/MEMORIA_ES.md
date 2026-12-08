@@ -5,7 +5,7 @@
 - **Grupo:** P27 — proyecto individual
 - **Plataforma:** Android, Kotlin y Jetpack Compose
 - **Repositorio:** https://github.com/marwaalami-create/PAMN
-- **Fecha de las pruebas registradas:** 7 de diciembre de 2026
+- **Fechas de las pruebas registradas:** 7–8 de diciembre de 2026
 
 > Grupo P27 — proyecto individual. Por decisión de la autora, el enlace al repositorio aparece en esta memoria y en `GitHub_URL.txt`.
 
@@ -71,7 +71,7 @@ El acceso a almacenamiento se realiza en `Dispatchers.IO` para no detener la int
 
 ## 7. Pruebas y validación
 
-Las cinco pruebas unitarias del validador pasaron el 7 de diciembre de 2026. `assembleDebug` generó el APK. La prueba manual se hizo en `Medium_Phone_API_37.0`, Android API 37.
+El 7 de diciembre de 2026 pasaron las cinco pruebas del validador y `assembleDebug` generó el APK. El 8 de diciembre, la suite ampliada pasó sus 12 pruebas unitarias. Las pruebas manuales registradas se hicieron en `Medium_Phone_API_37.0`, Android API 37.
 
 | Caso | Resultado esperado | Resultado observado |
 |---|---|---|
@@ -83,13 +83,13 @@ Las cinco pruebas unitarias del validador pasaron el 7 de diciembre de 2026. `as
 | Cerrar y abrir | Los datos siguen disponibles | Superado con force-stop y reapertura; capturas de persistencia en `docs/evidence/`. |
 | Temporizador | Cuenta, se pausa y se reinicia | Superado en español; `enfoque-pausado-espanol.png` y `enfoque-reinicio-espanol.png`. |
 
-La suite tiene 12 pruebas unitarias: cinco del validador y siete transformaciones del reducer (orden, filtros, edición/eliminación y manejo de materias). `testDebugUnitTest` pasó el 8 de diciembre de 2026 en esta rama. Las funciones CRUD nuevas están verificadas por lógica unitaria y compilación; no se registran como prueba manual porque el AVD mostró de nuevo el aviso «System UI isn't responding» al intentar repetirla. No se hicieron pruebas de UI instrumentadas ni compatibilidad en varios tamaños o versiones de Android.
+La suite tiene 12 pruebas unitarias: cinco del validador y siete transformaciones del reducer (orden, filtros, edición/eliminación y manejo de materias). `testDebugUnitTest` pasó el 8 de diciembre de 2026 en la rama de mejora. Las funciones CRUD nuevas están verificadas por lógica unitaria y compilación; no se registran como prueba manual porque el AVD mostró de nuevo el aviso «System UI isn't responding» al intentar repetirla. No se hicieron pruebas de UI instrumentadas ni compatibilidad en varios tamaños o versiones de Android.
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 
 El trabajo se organizó en análisis, MVP, validación y preparación de entrega. Es un proyecto individual. El seguimiento del MVP se formalizó el 7 de diciembre de 2026, al cierre de esa etapa, sin retrofechar issues: [issue #1 — análisis y MVP](https://github.com/marwaalami-create/PAMN/issues/1) y [issue #2 — pruebas y UI española](https://github.com/marwaalami-create/PAMN/issues/2) están cerradas; [issue #3 — entrega final](https://github.com/marwaalami-create/PAMN/issues/3) registra la preparación de la primera versión. Las milestones iniciales son [M1](https://github.com/marwaalami-create/PAMN/milestone/1), [M2](https://github.com/marwaalami-create/PAMN/milestone/2) y [M3](https://github.com/marwaalami-create/PAMN/milestone/3). La etiqueta/release `v1.0.0` corresponde a esa entrega.
 
-La revisión posterior se registró el 8 de diciembre de 2026, sin cambiar las fechas anteriores: [issue #4 — completar CRUD y ampliar pruebas](https://github.com/marwaalami-create/PAMN/issues/4), en [M4 — Mejora CRUD y calidad](https://github.com/marwaalami-create/PAMN/milestone/4). Los cambios se trabajan en la [rama improve/complete-crud-validation](https://github.com/marwaalami-create/PAMN/tree/improve/complete-crud-validation) y se sometieron a revisión en la [PR #5](https://github.com/marwaalami-create/PAMN/pull/5), abierta al redactar esta memoria.
+La revisión posterior se registró el 8 de diciembre de 2026, sin cambiar las fechas anteriores: [issue #4 — completar CRUD y ampliar pruebas](https://github.com/marwaalami-create/PAMN/issues/4), en [M4 — Mejora CRUD y calidad](https://github.com/marwaalami-create/PAMN/milestone/4). Los cambios se desarrollaron en la [rama improve/complete-crud-validation](https://github.com/marwaalami-create/PAMN/tree/improve/complete-crud-validation) y se integraron mediante la [PR #5](https://github.com/marwaalami-create/PAMN/pull/5). La release `v1.1.0` identifica la versión con CRUD completo y 12 pruebas unitarias.
 
 La autora definió la idea StudyFlow, eligió Android/Kotlin debido a que trabaja en Windows sin Mac, y pidió que la interfaz final estuviera en español. ChatGPT asistió en la estructura inicial, cambios de código, traducción, pruebas, documentación y preparación de la defensa. La contribución y comprensión personal del código se deben revisar y describir con precisión antes de presentar.
 
@@ -105,7 +105,7 @@ La versión actual permite crear, editar, eliminar y organizar materias y activi
 
 Las limitaciones actuales son el timer fijo y no persistente, los textos en una única lengua y el almacenamiento SharedPreferences pese a la recomendación de DataStore. Como trabajo futuro se proponen un selector de idioma mediante recursos Android, DataStore, notificaciones de vencimiento, pruebas de UI, accesibilidad y validación en más tamaños de pantalla.
 
-**Reflexión personal.** El apoyo de las herramientas de IA fue indispensable para desarrollar StudyFlow, sobre todo al escribir y revisar el código y al resolver dudas de Android. También tuve que contrastar las propuestas con el comportamiento de la aplicación, revisar los resultados de las pruebas y decidir qué cambios conservar. Este proceso me ayudó a entender mejor la relación entre la interfaz, el estado y el almacenamiento local. Para la defensa debo poder explicar cada parte que presente; la responsabilidad por el resultado final sigue siendo mía.
+**Reflexión personal.** La IA fue un apoyo muy importante para desarrollar StudyFlow, sobre todo al escribir y revisar código y resolver dudas de Android. Tomé sus propuestas como punto de partida y las contrasté con la aplicación y las pruebas documentadas antes de incorporarlas. También tomé decisiones sobre el alcance, el paso de iOS a Android por trabajar con Windows y el idioma español de la interfaz. El proceso me ayudó a relacionar la interfaz con el estado y el almacenamiento local. Para la defensa debo explicar las decisiones y el código que presento; la responsabilidad por el resultado final sigue siendo mía.
 
 ## Fuentes
 

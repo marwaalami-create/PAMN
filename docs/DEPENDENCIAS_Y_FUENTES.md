@@ -15,7 +15,7 @@
 | JUnit | 4.13.2 | Pruebas unitarias |
 | SDK | compileSdk 37.1; targetSdk 36; minSdk 26 | Plataforma Android |
 
-Las versiones se declaran en `gradle/libs.versions.toml` y `app/build.gradle.kts`. El 7 de diciembre de 2026 `testDebugUnitTest` pasó con cinco pruebas y `assembleDebug` generó el APK. Las pruebas manuales documentadas se realizaron en `Medium_Phone_API_37.0` (API 37). El registro actualizado está en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
+Las versiones se declaran en `gradle/libs.versions.toml` y `app/build.gradle.kts`. El 7 de diciembre de 2026 `testDebugUnitTest` pasó con cinco pruebas y `assembleDebug` generó el APK. El 8 de diciembre de 2026 la suite ampliada pasó 12 pruebas y se generó la versión 1.1.0. Las pruebas manuales documentadas se realizaron en `Medium_Phone_API_37.0` (API 37). El registro actualizado está en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
 
 ## Decisiones sobre datos y servicios
 

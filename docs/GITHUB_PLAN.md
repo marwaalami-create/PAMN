@@ -7,7 +7,7 @@ Repositorio público para el acceso de la docente: https://github.com/marwaalami
 - [M1 — Análisis y MVP StudyFlow](https://github.com/marwaalami-create/PAMN/milestone/1) — cerrada.
 - [M2 — Validación y UI en español](https://github.com/marwaalami-create/PAMN/milestone/2) — cerrada.
 - [M3 — Entrega final PAMN](https://github.com/marwaalami-create/PAMN/milestone/3) — organiza el cierre del proyecto.
-- [M4 — Mejora CRUD y calidad](https://github.com/marwaalami-create/PAMN/milestone/4) — abierta para la iteración iniciada el 8 de diciembre de 2026.
+- [M4 — Mejora CRUD y calidad](https://github.com/marwaalami-create/PAMN/milestone/4) — cerrada tras integrar la iteración iniciada el 8 de diciembre de 2026.
 
 ## Issues
 
@@ -20,8 +20,8 @@ Repositorio público para el acceso de la docente: https://github.com/marwaalami
 
 - Proyecto individual del grupo P27.
 - Doce pruebas unitarias y compilación; las pruebas manuales y límites están descritos en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
-- La primera versión no usó pull requests. La iteración actual se desarrolla en la [rama improve/complete-crud-validation](https://github.com/marwaalami-create/PAMN/tree/improve/complete-crud-validation) y está en la [PR #5](https://github.com/marwaalami-create/PAMN/pull/5), abierta para revisión.
+- La primera versión no usó pull requests. La mejora se desarrolló en la [rama improve/complete-crud-validation](https://github.com/marwaalami-create/PAMN/tree/improve/complete-crud-validation) y se integró mediante la [PR #5](https://github.com/marwaalami-create/PAMN/pull/5).
 - `GitHub_URL.txt` contiene el enlace separado para el aula virtual.
-- La etiqueta/release `v1.0.0` identifica el APK y el commit definitivos.
+- La release `v1.0.0` conserva el MVP inicial. La release `v1.1.0` identifica el APK y el commit finales con CRUD completo y 12 pruebas unitarias.
 
 Por decisión de la autora, la URL del repositorio figura tanto en la memoria como en `GitHub_URL.txt`, para cubrir ambas indicaciones del enunciado.
