@@ -8,8 +8,8 @@ Duración del curso: 16 minutos por equipo; para la presentación individual se 
 2. **Alcance y requisitos (1 min):** mostrar las cuatro secciones, explicar el timer fijo y el trabajo offline; delimitar las funciones que no se implementaron.
 3. **Interfaz (2 min):** recorrer Hoy, Actividades, Materias y Enfoque; señalar que los textos y fechas están en español.
 4. **Arquitectura y datos (2 min):** explicar `MainActivity`, Compose, `StudyFlowViewModel`/`StateFlow`, `LocalStudyStore`, SharedPreferences JSON y `Dispatchers.IO`.
-5. **Demo funcional (4 min):** mostrar actividades ordenadas, filtro de completadas, añadir una actividad sin materia, provocar el rechazo de `2026-02-31`, y luego iniciar, pausar y reiniciar el timer. Mostrar una materia y sus datos persistidos tras reabrir la app.
-6. **Pruebas, desarrollo y conclusión (2 min):** resumir cinco unit tests, pruebas manuales en API 37 e issues #1–#3/milestones 1–3; explicar cómo la etiqueta `v1.0.0` identifica el commit entregado, un problema encontrado, los límites del prototipo y el trabajo futuro.
+5. **Demo funcional (4 min):** mostrar actividades ordenadas, filtro de completadas, añadir una actividad sin materia y provocar el rechazo de `2026-02-31`. Editar una actividad y una materia; eliminar una actividad de prueba y explicar que borrar una materia conserva sus actividades sin asignación. Luego iniciar, pausar y reiniciar el timer.
+6. **Pruebas, desarrollo y conclusión (2 min):** resumir 12 unit tests y las pruebas manuales registradas en API 37; mostrar el issue y el pull request de esta mejora cuando se cierre. Explicar cómo `v1.0.0` identifica la primera entrega, un problema encontrado, los límites del prototipo y el trabajo futuro.
 
 ## Preguntas (3–4 minutos)
 
@@ -17,8 +17,8 @@ Preparar explicaciones claras de la validación de fecha, `StateFlow`, corrutina
 
 ## Preparación
 
-- Indicar Grupo P27 y el trabajo individual autorizado; explicar que, por decisión de la autora, el enlace aparece en la memoria y en `GitHub_URL.txt`.
-- Iniciar `Medium_Phone_API_37.0` antes de la exposición y mantener preparados datos que permitan mostrar pendientes y completadas.
+- Indicar Grupo P27 y que se trata de un proyecto individual; explicar que, por decisión de la autora, el enlace aparece en la memoria y en `GitHub_URL.txt`.
+- Iniciar `Medium_Phone_API_37.0` antes de la exposición y mantener datos de prueba que permitan demostrar edición y eliminación sin borrar información necesaria.
 - Mostrar la etiqueta y release `v1.0.0` asociadas al commit final.
 - Llevar `GitHub_URL.txt`, memoria final, código y APK debug si el entorno de presentación lo requiere.
 - Ensayar sin leer las diapositivas y poder explicar el código de cada flujo.

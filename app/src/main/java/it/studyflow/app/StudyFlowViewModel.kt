@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import it.studyflow.app.data.LocalStudyStore
 import it.studyflow.app.model.StudyFlowState
+import it.studyflow.app.model.StudyFlowReducer
 import it.studyflow.app.model.StudySubject
 import it.studyflow.app.model.StudyTask
 import kotlinx.coroutines.Dispatchers
@@ -39,7 +40,34 @@ class StudyFlowViewModel(app: Application) : AndroidViewModel(app) {
         val current = _state.value
         if (!current.isLoaded || cleanTitle.isBlank()) return
         val task = StudyTask(UUID.randomUUID().toString(), cleanTitle, subject.trim(), dueAt)
-        update(current.copy(tasks = (current.tasks + task).sortedBy { it.dueAt }))
+        update(StudyFlowReducer.addTask(current, task))
+    }
+
+    fun editTask(task: StudyTask): Boolean {
+        val current = _state.value
+        if (!current.isLoaded || task.title.isBlank() || current.tasks.none { it.id == task.id }) return false
+        update(StudyFlowReducer.updateTask(current, task.copy(title = task.title.trim(), subject = task.subject.trim())))
+        return true
+    }
+
+    fun deleteTask(taskId: String) {
+        val current = _state.value
+        if (!current.isLoaded || current.tasks.none { it.id == taskId }) return
+        update(StudyFlowReducer.deleteTask(current, taskId))
+    }
+
+    fun editSubject(subjectId: String, name: String): Boolean {
+        val current = _state.value
+        if (!current.isLoaded) return false
+        val newState = StudyFlowReducer.renameSubject(current, subjectId, name) ?: return false
+        update(newState)
+        return true
+    }
+
+    fun deleteSubject(subjectId: String) {
+        val current = _state.value
+        if (!current.isLoaded || current.subjects.none { it.id == subjectId }) return
+        update(StudyFlowReducer.deleteSubject(current, subjectId))
     }
 
     fun toggle(task: StudyTask) {

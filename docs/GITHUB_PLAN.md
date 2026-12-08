@@ -16,7 +16,7 @@ Repositorio público para el acceso de la docente: https://github.com/marwaalami
 
 ## Estado y contribuciones
 
-- Proyecto individual del grupo P27, autorizado por la docente.
+- Proyecto individual del grupo P27.
 - Cinco pruebas unitarias, compilación y pruebas manuales descritas en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
 - No se usaron pull requests porque no había equipo.
 - `GitHub_URL.txt` contiene el enlace separado para el aula virtual.

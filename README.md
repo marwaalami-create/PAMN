@@ -2,14 +2,15 @@
 
 StudyFlow es una aplicación Android nativa para organizar materias y actividades de estudio, consultar las próximas fechas y usar un temporizador de concentración. La interfaz de la versión actual está en español y los datos se guardan localmente.
 
-- **Autora:** @marwaalami-create (proyecto individual, autorizado por la docente).
+- **Autora:** @marwaalami-create (proyecto individual).
 - **Plataforma:** Android, Kotlin y Jetpack Compose.
 - **Repositorio:** https://github.com/marwaalami-create/PAMN (también en `GitHub_URL.txt`).
 
 ## Funciones
 
 - Crear materias y rechazar nombres vacíos o duplicados.
-- Añadir actividades con título, fecha y materia opcional.
+- Añadir actividades con título, fecha y materia opcional; editarlas o eliminarlas.
+- Editar y eliminar materias; al eliminar una materia, sus actividades se conservan sin materia asignada.
 - Ordenar las actividades por fecha, filtrarlas y marcarlas como completadas o pendientes.
 - Usar un temporizador de concentración de 25 minutos con iniciar, pausar y reiniciar.
 - Conservar materias y actividades en el almacenamiento privado del dispositivo.
