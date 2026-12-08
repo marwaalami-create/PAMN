@@ -15,6 +15,7 @@ import it.studyflow.app.model.StudyFlowState
 import it.studyflow.app.model.StudySubject
 import it.studyflow.app.model.StudyTask
 import it.studyflow.app.model.StudyInputValidator
+import it.studyflow.app.model.StudyFlowReducer
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -27,8 +28,12 @@ private enum class Page(val label: String) { HOME("Hoy"), TASKS("Actividades"), 
 fun StudyFlowApp(viewModel: StudyFlowViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var page by remember { mutableStateOf(Page.HOME) }
-    var showAddTask by remember { mutableStateOf(false) }
-    var showAddSubject by remember { mutableStateOf(false) }
+    var showTaskDialog by remember { mutableStateOf(false) }
+    var editingTask by remember { mutableStateOf<StudyTask?>(null) }
+    var showSubjectDialog by remember { mutableStateOf(false) }
+    var editingSubject by remember { mutableStateOf<StudySubject?>(null) }
+    var taskToDelete by remember { mutableStateOf<StudyTask?>(null) }
+    var subjectToDelete by remember { mutableStateOf<StudySubject?>(null) }
 
     Scaffold(
         bottomBar = {
@@ -45,26 +50,60 @@ fun StudyFlowApp(viewModel: StudyFlowViewModel) {
         },
         floatingActionButton = {
             when (page.takeIf { state.isLoaded }) {
-                Page.HOME, Page.TASKS -> FloatingActionButton(onClick = { showAddTask = true }) { Text("＋") }
-                Page.SUBJECTS -> FloatingActionButton(onClick = { showAddSubject = true }) { Text("＋") }
+                Page.HOME, Page.TASKS -> FloatingActionButton(onClick = { editingTask = null; showTaskDialog = true }) { Text("＋") }
+                Page.SUBJECTS -> FloatingActionButton(onClick = { editingSubject = null; showSubjectDialog = true }) { Text("＋") }
                 Page.FOCUS, null -> Unit
             }
         }
     ) { padding ->
         when (page) {
-            Page.HOME -> HomeScreen(state, Modifier.padding(padding), viewModel::toggle) { page = Page.FOCUS }
-            Page.TASKS -> TaskScreen(state.tasks, Modifier.padding(padding), viewModel::toggle)
-            Page.SUBJECTS -> SubjectScreen(state.subjects, Modifier.padding(padding))
+            Page.HOME -> HomeScreen(
+                state, Modifier.padding(padding), viewModel::toggle,
+                onEdit = { editingTask = it; showTaskDialog = true },
+                onDelete = { taskToDelete = it },
+                onFocus = { page = Page.FOCUS }
+            )
+            Page.TASKS -> TaskScreen(
+                state, Modifier.padding(padding), viewModel::toggle,
+                onEdit = { editingTask = it; showTaskDialog = true },
+                onDelete = { taskToDelete = it }
+            )
+            Page.SUBJECTS -> SubjectScreen(
+                state.subjects, Modifier.padding(padding),
+                onEdit = { editingSubject = it; showSubjectDialog = true },
+                onDelete = { subjectToDelete = it }
+            )
             Page.FOCUS -> FocusScreen(Modifier.padding(padding))
         }
         if (!state.isLoaded) LoadingOverlay(Modifier.padding(padding))
-        if (showAddTask) AddTaskDialog(state.subjects, { showAddTask = false }) { title, subject, dueAt ->
-            viewModel.addTask(title, subject, dueAt)
-            showAddTask = false
+        if (showTaskDialog) TaskDialog(state.subjects, editingTask, { showTaskDialog = false }) { title, subject, dueAt ->
+            val current = editingTask
+            if (current == null) viewModel.addTask(title, subject, dueAt)
+            else viewModel.editTask(current.copy(title = title, subject = subject, dueAt = dueAt))
+            showTaskDialog = false
         }
-        if (showAddSubject) AddSubjectDialog(state.subjects, { showAddSubject = false }) {
-            viewModel.addSubject(it)
-            showAddSubject = false
+        if (showSubjectDialog) SubjectDialog(state.subjects, editingSubject, { showSubjectDialog = false }) {
+            val current = editingSubject
+            if (current == null) viewModel.addSubject(it) else viewModel.editSubject(current.id, it)
+            showSubjectDialog = false
+        }
+        taskToDelete?.let { task ->
+            AlertDialog(
+                onDismissRequest = { taskToDelete = null },
+                title = { Text("Eliminar actividad") },
+                text = { Text("¿Quieres eliminar «${task.title}»?") },
+                confirmButton = { TextButton(onClick = { viewModel.deleteTask(task.id); taskToDelete = null }) { Text("Eliminar") } },
+                dismissButton = { TextButton(onClick = { taskToDelete = null }) { Text("Cancelar") } }
+            )
+        }
+        subjectToDelete?.let { subject ->
+            AlertDialog(
+                onDismissRequest = { subjectToDelete = null },
+                title = { Text("Eliminar materia") },
+                text = { Text("¿Quieres eliminar «${subject.name}»? Sus actividades conservarán los datos y quedarán sin materia.") },
+                confirmButton = { TextButton(onClick = { viewModel.deleteSubject(subject.id); subjectToDelete = null }) { Text("Eliminar") } },
+                dismissButton = { TextButton(onClick = { subjectToDelete = null }) { Text("Cancelar") } }
+            )
         }
     }
 }
@@ -75,7 +114,14 @@ private fun LoadingOverlay(modifier: Modifier) {
 }
 
 @Composable
-private fun HomeScreen(state: StudyFlowState, modifier: Modifier, onToggle: (StudyTask) -> Unit, onFocus: () -> Unit) {
+private fun HomeScreen(
+    state: StudyFlowState,
+    modifier: Modifier,
+    onToggle: (StudyTask) -> Unit,
+    onEdit: (StudyTask) -> Unit,
+    onDelete: (StudyTask) -> Unit,
+    onFocus: () -> Unit
+) {
     val startOfToday = remember { Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis }
     val upcoming = state.tasks.filter { !it.done && it.dueAt >= startOfToday }.take(4)
     Column(modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -90,14 +136,20 @@ private fun HomeScreen(state: StudyFlowState, modifier: Modifier, onToggle: (Stu
         }
         Text("Próximas actividades", style = MaterialTheme.typography.titleLarge)
         if (upcoming.isEmpty()) Text("No tienes actividades pendientes. Pulsa + para añadir una.")
-        upcoming.forEach { TaskRow(it, onToggle) }
+        upcoming.forEach { TaskRow(it, onToggle, onEdit, onDelete) }
     }
 }
 
 @Composable
-private fun TaskScreen(tasks: List<StudyTask>, modifier: Modifier, onToggle: (StudyTask) -> Unit) {
+private fun TaskScreen(
+    state: StudyFlowState,
+    modifier: Modifier,
+    onToggle: (StudyTask) -> Unit,
+    onEdit: (StudyTask) -> Unit,
+    onDelete: (StudyTask) -> Unit
+) {
     var showDone by remember { mutableStateOf(false) }
-    val filtered = tasks.filter { it.done == showDone }.sortedBy { it.dueAt }
+    val filtered = if (showDone) StudyFlowReducer.completedTasks(state) else StudyFlowReducer.pendingTasks(state)
     Column(modifier.fillMaxSize().padding(20.dp)) {
         Text("Actividades", style = MaterialTheme.typography.headlineMedium)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -106,12 +158,15 @@ private fun TaskScreen(tasks: List<StudyTask>, modifier: Modifier, onToggle: (St
             FilterChip(selected = showDone, onClick = { showDone = true }, label = { Text("Completadas") })
         }
         if (filtered.isEmpty()) Text(if (showDone) "Aún no has completado ninguna actividad." else "La lista está vacía: añade una actividad con +.", Modifier.padding(top = 16.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) { items(filtered, key = { it.id }) { TaskRow(it, onToggle) } }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(filtered, key = { it.id }) { TaskRow(it, onToggle, onEdit, onDelete) }
+        }
     }
 }
 
 @Composable
-private fun TaskRow(task: StudyTask, onToggle: (StudyTask) -> Unit) {
+private fun TaskRow(task: StudyTask, onToggle: (StudyTask) -> Unit, onEdit: (StudyTask) -> Unit, onDelete: (StudyTask) -> Unit) {
+    var menuOpen by remember { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = task.done, onCheckedChange = { onToggle(task) })
@@ -119,28 +174,52 @@ private fun TaskRow(task: StudyTask, onToggle: (StudyTask) -> Unit) {
                 Text(task.title, style = MaterialTheme.typography.titleMedium)
                 Text("${task.subject.ifBlank { "Sin materia" }} · ${SimpleDateFormat("dd MMM", Locale.forLanguageTag("es-ES")).format(Date(task.dueAt))}", style = MaterialTheme.typography.bodySmall)
             }
+            Box {
+                IconButton(onClick = { menuOpen = true }) { Text("⋮") }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(text = { Text("Editar") }, onClick = { menuOpen = false; onEdit(task) })
+                    DropdownMenuItem(text = { Text("Eliminar") }, onClick = { menuOpen = false; onDelete(task) })
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun SubjectScreen(subjects: List<StudySubject>, modifier: Modifier) {
+private fun SubjectScreen(
+    subjects: List<StudySubject>,
+    modifier: Modifier,
+    onEdit: (StudySubject) -> Unit,
+    onDelete: (StudySubject) -> Unit
+) {
     Column(modifier.fillMaxSize().padding(20.dp)) {
         Text("Materias", style = MaterialTheme.typography.headlineMedium)
         if (subjects.isEmpty()) Text("Crea una materia con + para organizar tus actividades.", Modifier.padding(top = 12.dp))
         subjects.forEach { subject ->
-            Card(Modifier.fillMaxWidth().padding(top = 8.dp)) { Text(subject.name, Modifier.padding(18.dp), style = MaterialTheme.typography.titleMedium) }
+            var menuOpen by remember(subject.id) { mutableStateOf(false) }
+            Card(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(subject.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Box {
+                        IconButton(onClick = { menuOpen = true }) { Text("⋮") }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenuItem(text = { Text("Editar") }, onClick = { menuOpen = false; onEdit(subject) })
+                            DropdownMenuItem(text = { Text("Eliminar") }, onClick = { menuOpen = false; onDelete(subject) })
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun AddSubjectDialog(subjects: List<StudySubject>, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var name by remember { mutableStateOf("") }
+private fun SubjectDialog(subjects: List<StudySubject>, subject: StudySubject?, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+    var name by remember(subject?.id) { mutableStateOf(subject?.name.orEmpty()) }
     var error by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Nueva materia") },
+        title = { Text(if (subject == null) "Nueva materia" else "Editar materia") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(name, { name = it; error = null }, label = { Text("Nombre") }, singleLine = true)
@@ -150,7 +229,7 @@ private fun AddSubjectDialog(subjects: List<StudySubject>, onDismiss: () -> Unit
         confirmButton = { TextButton(onClick = {
             when {
                 name.isBlank() -> error = "Introduce un nombre."
-                subjects.any { it.name.equals(name.trim(), ignoreCase = true) } -> error = "Esta materia ya existe."
+                subjects.any { it.id != subject?.id && it.name.equals(name.trim(), ignoreCase = true) } -> error = "Esta materia ya existe."
                 else -> onSave(name)
             }
         }) { Text("Guardar") } },
@@ -159,15 +238,17 @@ private fun AddSubjectDialog(subjects: List<StudySubject>, onDismiss: () -> Unit
 }
 
 @Composable
-private fun AddTaskDialog(subjects: List<StudySubject>, onDismiss: () -> Unit, onSave: (String, String, Long) -> Unit) {
-    var title by remember { mutableStateOf("") }
-    var subject by remember { mutableStateOf(subjects.firstOrNull()?.name.orEmpty()) }
+private fun TaskDialog(subjects: List<StudySubject>, task: StudyTask?, onDismiss: () -> Unit, onSave: (String, String, Long) -> Unit) {
+    var title by remember(task?.id) { mutableStateOf(task?.title.orEmpty()) }
+    var subject by remember(task?.id) { mutableStateOf(task?.subject ?: subjects.firstOrNull()?.name.orEmpty()) }
     var subjectMenuOpen by remember { mutableStateOf(false) }
-    var date by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())) }
+    var date by remember(task?.id) {
+        mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(task?.let { Date(it.dueAt) } ?: Date()))
+    }
     var error by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Nueva actividad") },
+        title = { Text(if (task == null) "Nueva actividad" else "Editar actividad") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(title, { title = it; error = null }, label = { Text("Título") }, singleLine = true)

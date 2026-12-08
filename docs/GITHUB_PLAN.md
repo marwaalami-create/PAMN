@@ -7,18 +7,20 @@ Repositorio público para el acceso de la docente: https://github.com/marwaalami
 - [M1 — Análisis y MVP StudyFlow](https://github.com/marwaalami-create/PAMN/milestone/1) — cerrada.
 - [M2 — Validación y UI en español](https://github.com/marwaalami-create/PAMN/milestone/2) — cerrada.
 - [M3 — Entrega final PAMN](https://github.com/marwaalami-create/PAMN/milestone/3) — organiza el cierre del proyecto.
+- [M4 — Mejora CRUD y calidad](https://github.com/marwaalami-create/PAMN/milestone/4) — abierta para la iteración iniciada el 8 de diciembre de 2026.
 
 ## Issues
 
 - [#1 Definir alcance y completar el MVP StudyFlow](https://github.com/marwaalami-create/PAMN/issues/1) — cerrada; vinculada con M1.
 - [#2 Validar flujos manuales y la interfaz española](https://github.com/marwaalami-create/PAMN/issues/2) — cerrada; vinculada con M2.
 - [#3 Completar y publicar la entrega PAMN](https://github.com/marwaalami-create/PAMN/issues/3) — vinculada con M3; registra la preparación de la versión final.
+- [#4 Completar CRUD y ampliar las pruebas](https://github.com/marwaalami-create/PAMN/issues/4) — vinculada con M4; abierta para la mejora posterior a la entrega inicial.
 
 ## Estado y contribuciones
 
-- Proyecto individual del grupo P27, autorizado por la docente.
-- Cinco pruebas unitarias, compilación y pruebas manuales descritas en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
-- No se usaron pull requests porque no había equipo.
+- Proyecto individual del grupo P27.
+- Doce pruebas unitarias y compilación; las pruebas manuales y límites están descritos en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`.
+- La primera versión no usó pull requests. La iteración actual se desarrolla en la [rama improve/complete-crud-validation](https://github.com/marwaalami-create/PAMN/tree/improve/complete-crud-validation) y está en la [PR #5](https://github.com/marwaalami-create/PAMN/pull/5), abierta para revisión.
 - `GitHub_URL.txt` contiene el enlace separado para el aula virtual.
 - La etiqueta/release `v1.0.0` identifica el APK y el commit definitivos.
 

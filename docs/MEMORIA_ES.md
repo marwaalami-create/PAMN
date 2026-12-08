@@ -1,19 +1,19 @@
 # Memoria del trabajo final PAMN
 
 - **Nombre de la aplicación:** StudyFlow
-- **Modalidad:** individual, autorizada por la docente
-- **Grupo:** P27 — trabajo individual autorizado por la docente
+- **Modalidad:** proyecto individual
+- **Grupo:** P27 — proyecto individual
 - **Plataforma:** Android, Kotlin y Jetpack Compose
 - **Repositorio:** https://github.com/marwaalami-create/PAMN
 - **Fecha de las pruebas registradas:** 7 de diciembre de 2026
 
-> Grupo P27 — trabajo individual autorizado por la docente. Por decisión de la autora, el enlace al repositorio aparece en esta memoria y en `GitHub_URL.txt`.
+> Grupo P27 — proyecto individual. Por decisión de la autora, el enlace al repositorio aparece en esta memoria y en `GitHub_URL.txt`.
 
 ## 1. Introducción y objetivos
 
 StudyFlow es una agenda de estudio para estudiantes. Reúne materias, actividades con fecha de entrega, tareas pendientes o completadas y un temporizador de concentración. Su objetivo es facilitar una vista rápida de las próximas obligaciones y un inicio sencillo de sesión de estudio.
 
-El público objetivo son estudiantes que quieren organizar su trabajo desde el teléfono. El prototipo se ejecuta en Android y funciona sin cuenta y sin conexión. El alcance entregado incluye la creación de materias y actividades, la asignación opcional de materia, el orden por fecha, el cambio de estado, la persistencia local y un temporizador fijo de 25 minutos.
+El público objetivo son estudiantes que quieren organizar su trabajo desde el teléfono. El prototipo se ejecuta en Android y funciona sin cuenta y sin conexión. El alcance incluye crear, editar y eliminar materias y actividades, asignar una materia de forma opcional, ordenar por fecha, cambiar el estado, conservar datos localmente y usar un temporizador fijo de 25 minutos.
 
 ## 2. Análisis de requisitos
 
@@ -28,20 +28,23 @@ El público objetivo son estudiantes que quieren organizar su trabajo desde el t
 | RF5 | Filtrar actividades pendientes y completadas. | Ambos estados visibles durante la prueba. |
 | RF6 | Iniciar, pausar y reiniciar el temporizador. | 25:00 → 24:53, pausa a 24:47 y reset a 25:00. |
 | RF7 | Conservar materias y actividades tras cerrar y abrir. | Datos visibles tras force-stop y reapertura. |
+| RF8 | Editar y eliminar actividades. | Operaciones de actualización y borrado cubiertas por tests unitarios del reducer. |
+| RF9 | Editar materias y conservar sus referencias en las actividades. | Renombrado cubierto por test unitario; la UI actualiza también las actividades asociadas. |
+| RF10 | Eliminar materias sin eliminar actividades. | Test unitario comprueba que las actividades quedan sin materia asignada. |
 
-**Requisitos no funcionales:** navegación comprensible, mensajes de validación, almacenamiento local y operaciones de I/O fuera del hilo de UI. El uso de red, cuentas, autenticación y notificaciones no es necesario para el alcance personal definido.
+**Requisitos no funcionales verificables:** el acceso a almacenamiento se ejecuta en `Dispatchers.IO`; las materias y actividades siguen disponibles al reabrir la app; la UI y las fechas se muestran en español; los flujos principales funcionan sin cuenta ni servicio de red. La comprobación de latencia, TalkBack y otros tamaños de pantalla queda fuera de esta versión.
 
 ## 3. Diseño de interfaz y experiencia de usuario
 
-La barra inferior conduce a Hoy, Actividades, Materias y Enfoque. Los formularios permiten añadir materias y actividades; el selector de actividades separa pendientes de completadas. La interfaz se tradujo al español y las fechas se formatean con `es-ES`. No hay selector de idioma: la versión actual usa textos españoles fijos.
+La barra inferior conduce a Hoy, Actividades, Materias y Enfoque. Los formularios permiten añadir y modificar materias y actividades; los menús de cada elemento ofrecen edición y eliminación con confirmación. Al eliminar una materia, las actividades asociadas se conservan sin materia. El selector de actividades separa pendientes de completadas. La interfaz está en español y las fechas se formatean con `es-ES`; no hay selector de idioma.
 
 El tema usa fondos claros, azul índigo para la acción principal y verde azulado para la sección seleccionada. El formulario muestra errores junto al campo inválido. Las capturas reales de Hoy, Actividades, Materias, Enfoque y validaciones se conservan en `docs/evidence/`.
 
-No se guardó un prototipo formal anterior a la implementación. Para la entrega se añadirá un wireframe reconstruido desde los requisitos y se identificará como reconstrucción, no como evidencia de un diseño previo. Las pruebas de legibilidad se limitaron a un teléfono virtual; TalkBack, contraste medido y tabletas no se evaluaron.
+No se guardó un prototipo formal antes de implementar. La navegación en cuatro secciones, las materias opcionales y el temporizador fijo se eligieron para mantener un organizador personal pequeño y utilizable sin conexión. El wireframe de esta memoria es una reconstrucción del producto actual a partir de esos requisitos; no permite afirmar qué cambió respecto a un diseño inicial inexistente. Las pruebas de legibilidad se limitaron a un teléfono virtual; TalkBack, contraste medido y tabletas no se evaluaron.
 
 ## 4. Arquitectura de la aplicación
 
-`MainActivity` aloja una interfaz de una sola actividad construida con Jetpack Compose. `StudyFlowViewModel` mantiene `StudyFlowState` mediante `StateFlow`, ordena las listas y procesa altas y cambios de estado. `LocalStudyStore` lee y escribe las listas JSON en `SharedPreferences` privado. Las operaciones de acceso y serialización se ejecutan mediante `Dispatchers.IO`.
+`MainActivity` aloja una interfaz de una sola actividad construida con Jetpack Compose. `StudyFlowViewModel` mantiene `StudyFlowState` mediante `StateFlow` y coordina las operaciones. `StudyFlowReducer` contiene transformaciones puras para ordenar, filtrar, editar y eliminar datos; `LocalStudyStore` lee y escribe las listas JSON en `SharedPreferences` privado. Las operaciones de acceso y serialización se ejecutan mediante `Dispatchers.IO`.
 
 ```mermaid
 flowchart LR
@@ -75,15 +78,18 @@ Las cinco pruebas unitarias del validador pasaron el 7 de diciembre de 2026. `as
 | Crear materia y evitar duplicado | Materia visible; el duplicado se rechaza | Superado; evidencias en `docs/evidence/materia-creata.png` y `materia-duplicata-rifiutata.png`. |
 | Crear actividad y ordenarla | Se guarda con fecha y queda en orden cronológico | Superado; cuatro fechas (7–10 dic), `actividades-ordenadas-espanol.png`. |
 | Introducir fecha inexistente | Se rechaza y se explica el formato | Superado; `2026-02-31` rechazada en español, `fecha-imposible-rechazada-espanol.png`. |
+| Título vacío | No se guarda y se muestra un error en español | Captura de la versión previa; el test actual comprueba el mensaje del validador. No se repitió la prueba visual por el bloqueo del AVD. |
 | Completar, filtrar y reabrir | Cambia de lista y vuelve a pendientes al reabrir | Superado; `actividades-completadas-espanol.png` más `attivita-riaperta.png`. |
 | Cerrar y abrir | Los datos siguen disponibles | Superado con force-stop y reapertura; capturas de persistencia en `docs/evidence/`. |
 | Temporizador | Cuenta, se pausa y se reinicia | Superado en español; `enfoque-pausado-espanol.png` y `enfoque-reinicio-espanol.png`. |
 
-La matriz completa, las evidencias automáticas y las limitaciones de prueba se encuentran en `docs/MATRIZ_REQUISITI_Y_EVIDENZE.md`. No se hicieron pruebas de UI instrumentadas ni compatibilidad en varios tamaños o versiones de Android.
+La suite tiene 12 pruebas unitarias: cinco del validador y siete transformaciones del reducer (orden, filtros, edición/eliminación y manejo de materias). `testDebugUnitTest` pasó el 8 de diciembre de 2026 en esta rama. Las funciones CRUD nuevas están verificadas por lógica unitaria y compilación; no se registran como prueba manual porque el AVD mostró de nuevo el aviso «System UI isn't responding» al intentar repetirla. No se hicieron pruebas de UI instrumentadas ni compatibilidad en varios tamaños o versiones de Android.
 
 ## 8. Proceso de desarrollo y gestión del proyecto
 
-El trabajo se organizó en análisis, MVP, validación y preparación de entrega. La docente autorizó el desarrollo individual. La cronología Git conserva commits progresivos de configuración, implementación y documentación; al ser un proyecto individual no se utilizaron pull requests. El seguimiento se formalizó el 7 de diciembre de 2026, al cierre del MVP, sin retrofechar issues: [issue #1 — análisis y MVP](https://github.com/marwaalami-create/PAMN/issues/1) y [issue #2 — pruebas y UI española](https://github.com/marwaalami-create/PAMN/issues/2) están cerradas; [issue #3 — entrega final](https://github.com/marwaalami-create/PAMN/issues/3) registra la preparación de la versión final. Las milestones son [M1](https://github.com/marwaalami-create/PAMN/milestone/1), [M2](https://github.com/marwaalami-create/PAMN/milestone/2) y [M3](https://github.com/marwaalami-create/PAMN/milestone/3). La versión entregada se identifica mediante la etiqueta y release `v1.0.0`, asociadas al commit definitivo.
+El trabajo se organizó en análisis, MVP, validación y preparación de entrega. Es un proyecto individual. El seguimiento del MVP se formalizó el 7 de diciembre de 2026, al cierre de esa etapa, sin retrofechar issues: [issue #1 — análisis y MVP](https://github.com/marwaalami-create/PAMN/issues/1) y [issue #2 — pruebas y UI española](https://github.com/marwaalami-create/PAMN/issues/2) están cerradas; [issue #3 — entrega final](https://github.com/marwaalami-create/PAMN/issues/3) registra la preparación de la primera versión. Las milestones iniciales son [M1](https://github.com/marwaalami-create/PAMN/milestone/1), [M2](https://github.com/marwaalami-create/PAMN/milestone/2) y [M3](https://github.com/marwaalami-create/PAMN/milestone/3). La etiqueta/release `v1.0.0` corresponde a esa entrega.
+
+La revisión posterior se registró el 8 de diciembre de 2026, sin cambiar las fechas anteriores: [issue #4 — completar CRUD y ampliar pruebas](https://github.com/marwaalami-create/PAMN/issues/4), en [M4 — Mejora CRUD y calidad](https://github.com/marwaalami-create/PAMN/milestone/4). Los cambios se trabajan en la [rama improve/complete-crud-validation](https://github.com/marwaalami-create/PAMN/tree/improve/complete-crud-validation) y se sometieron a revisión en la [PR #5](https://github.com/marwaalami-create/PAMN/pull/5), abierta al redactar esta memoria.
 
 La autora definió la idea StudyFlow, eligió Android/Kotlin debido a que trabaja en Windows sin Mac, y pidió que la interfaz final estuviera en español. ChatGPT asistió en la estructura inicial, cambios de código, traducción, pruebas, documentación y preparación de la defensa. La contribución y comprensión personal del código se deben revisar y describir con precisión antes de presentar.
 
@@ -91,15 +97,15 @@ La autora definió la idea StudyFlow, eligió Android/Kotlin debido a que trabaj
 
 Se utilizó ChatGPT/Codex para explicar el enunciado, proponer y estructurar StudyFlow, preparar componentes Kotlin/Compose y la persistencia, revisar mensajes de validación, traducir la interfaz al español, formular casos de prueba y redactar documentación y guion de defensa.
 
-Ejemplos representativos de instrucciones: «spiegami in italiano che devo fare», «aiutami a fare tutto», «StudyFlow», «Passiamo ad Android / Kotlin» y «ma l'app può essere messa in spagnolo?». Los resultados incluyeron el esqueleto funcional, la traducción, los cinco unit tests y la documentación del proyecto. La decisión de cambiar de iOS a Android respondió a la disponibilidad de Windows; la UI en español se verificó en el emulador. El código y los documentos son responsabilidad de la estudiante: debe leerlos, adaptarlos y explicar decisiones y resultados en la defensa; no se deben presentar como autoría personal cambios que no comprenda.
+Ejemplos representativos de instrucciones: «spiegami in italiano che devo fare», «aiutami a fare tutto», «StudyFlow», «Passiamo ad Android / Kotlin» y «ma l'app può essere messa in spagnolo?». Los resultados incluyeron el esqueleto funcional, la traducción, los 12 unit tests y la documentación del proyecto. La decisión de cambiar de iOS a Android respondió a la disponibilidad de Windows; la UI en español se verificó en el emulador. El código y los documentos son responsabilidad de la estudiante: debe leerlos, adaptarlos y explicar decisiones y resultados en la defensa; no se deben presentar como autoría personal cambios que no comprenda.
 
 ## 10. Conclusiones y trabajo futuro
 
-La versión actual cubre el recorrido principal propuesto: organizar materias y actividades, ordenar por fecha, filtrar el progreso, conservar datos localmente y usar un temporizador. La compilación, cinco unit tests y las pruebas manuales descritas ofrecen evidencia del funcionamiento en un emulador API 37. El alcance se mantuvo pequeño y disponible sin red.
+La versión actual permite crear, editar, eliminar y organizar materias y actividades, ordenar por fecha, filtrar el progreso, conservar datos localmente y usar un temporizador. La compilación, 12 unit tests y las pruebas manuales previas ofrecen evidencia del funcionamiento; las nuevas opciones CRUD se han comprobado mediante tests unitarios, sin afirmar una prueba visual que no se ha registrado. El alcance se mantiene pequeño y disponible sin red.
 
 Las limitaciones actuales son el timer fijo y no persistente, los textos en una única lengua y el almacenamiento SharedPreferences pese a la recomendación de DataStore. Como trabajo futuro se proponen un selector de idioma mediante recursos Android, DataStore, notificaciones de vencimiento, pruebas de UI, accesibilidad y validación en más tamaños de pantalla.
 
-**Reflexión personal.** El apoyo de las herramientas de IA fue indispensable para desarrollar StudyFlow, especialmente durante la escritura y revisión del código. Me permitió avanzar desde una idea inicial hasta una aplicación funcional y resolver dudas mientras configuraba el entorno Android. También aprendí que las propuestas de la IA deben comprobarse en la aplicación y que es importante comprender el código que se presenta, porque la responsabilidad del resultado final sigue siendo mía.
+**Reflexión personal.** El apoyo de las herramientas de IA fue indispensable para desarrollar StudyFlow, sobre todo al escribir y revisar el código y al resolver dudas de Android. También tuve que contrastar las propuestas con el comportamiento de la aplicación, revisar los resultados de las pruebas y decidir qué cambios conservar. Este proceso me ayudó a entender mejor la relación entre la interfaz, el estado y el almacenamiento local. Para la defensa debo poder explicar cada parte que presente; la responsabilidad por el resultado final sigue siendo mía.
 
 ## Fuentes
 
