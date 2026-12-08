@@ -16,7 +16,7 @@ La presenza del codice dimostra l'implementazione; le schermate manuali elencate
 | RNF1 - navigazione/leggibilità | Compose e `StudyFlowTheme` | Quattro sezioni osservate su AVD telefonico API 37; UI spagnola in `inicio-espanol.png`, `materias-espanol.png`, `enfoque-espanol.png`. Altri form factor e TalkBack non testati. |
 | RNF2 - non bloccare la UI con l'I/O | `LocalStudyStore`, `Dispatchers.IO` | Il codice invia caricamento/salvataggio a IO; non è stato fatto un test prestazionale strumentale. |
 | RNF3 - dati locali senza account/rete | Manifest senza `INTERNET`, `SharedPreferences` privati | La struttura del progetto è offline e non usa servizi remoti; non è stata eseguita una prova dedicata in modalità aereo. |
-| RNF4 - validare i campi e mostrare errori | `StudyInputValidator` e dialoghi | **Superato.** Cinque test del validatore; titolo vuoto, duplicato materia e data impossibile osservati nella UI spagnola. |
+| RNF4 - validare i campi e mostrare errori | `StudyInputValidator` e dialoghi | **Test unitari superati.** Il messaggio spagnolo per il titolo vuoto è coperto dall'unit test; la schermata è della versione precedente e la prova visuale non è stata ripetuta perché l'AVD si è bloccato. Duplicato e data impossibile sono stati osservati nella UI spagnola. |
 
 ## Prove automatiche
 
